@@ -1,6 +1,6 @@
 # Latimer Energy Academy micro:bit extensions
 
-This repository holds three MakeCode extensions and eight tutorials for the Latimer Energy Academy Energy Lab. The extensions run on micro:bit V2 and add blocks for timing, for showing readings on a display, for estimating energy and cost from light, and for measuring power. Each extension installs on its own or with the others, and [CHANGELOG.md](CHANGELOG.md) lists what this release includes.
+This repository holds three MakeCode extensions and eight tutorials for Latimer Energy Academy projects. The extensions run on micro:bit V2 and add blocks for timing, for showing readings on a display, for estimating energy and cost from light, and for measuring power. Each extension installs on its own or with the others, and [CHANGELOG.md](CHANGELOG.md) lists what this release includes.
 
 ## The extensions
 
