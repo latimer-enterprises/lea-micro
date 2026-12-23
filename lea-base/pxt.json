@@ -1,0 +1,26 @@
+{
+    "name": "lea-base",
+    "version": "0.3.0",
+    "description": "Stopwatch, timer, units and the measured log every LEA lesson shares",
+    "license": "MIT",
+    "dependencies": {
+        "core": "*"
+    },
+    "files": [
+        "base.ts",
+        "stopwatch.ts",
+        "units.ts",
+        "log.ts",
+        "README.md",
+        "LICENSE.txt",
+        "icon.png",
+        "docs/reference/lea-base.md"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "supportedTargets": [
+        "microbit"
+    ],
+    "preferredEditor": "tsprj"
+}

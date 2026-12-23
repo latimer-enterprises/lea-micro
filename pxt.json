@@ -1,0 +1,23 @@
+{
+    "name": "lea-energy-lab-tutorials",
+    "version": "0.3.0",
+    "description": "Step-by-step MakeCode tutorials for the Energy Lab starter projects",
+    "license": "MIT",
+    "dependencies": {
+        "core": "*"
+    },
+    "files": [
+        "tutorials/calibration.md",
+        "tutorials/converter-2.md",
+        "tutorials/converter-3.md",
+        "tutorials/counter-2.md",
+        "tutorials/counter-3.md",
+        "tutorials/modeler-2.md",
+        "tutorials/modeler-3.md",
+        "tutorials/savings.md"
+    ],
+    "supportedTargets": [
+        "microbit"
+    ],
+    "preferredEditor": "blocksprj"
+}
