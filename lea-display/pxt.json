@@ -1,0 +1,28 @@
+{
+    "name": "lea-display",
+    "version": "0.3.0",
+    "license": "MIT",
+    "dependencies": {
+        "core": "*",
+        "lea-base": "github:latimer-enterprises/lea-micro/lea-base#v0.3.0"
+    },
+    "files": [
+        "panel.ts",
+        "pages.ts",
+        "drivers.ts",
+        "font.ts",
+        "widgets.ts",
+        "series.ts",
+        "README.md",
+        "LICENSE.txt",
+        "icon.png",
+        "docs/reference/lea-display.md"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "supportedTargets": [
+        "microbit"
+    ],
+    "preferredEditor": "tsprj"
+}

@@ -1,0 +1,40 @@
+{
+    "name": "lea-smart-meter",
+    "version": "0.3.0",
+    "description": "MakeCode extension with light blocks that estimate energy and cost and LEA Power Meter blocks that measure volts, current and power with an INA238 board.",
+    "license": "MIT",
+    "dependencies": {
+        "core": "*",
+        "lea-base": "github:latimer-enterprises/lea-micro/lea-base#v0.3.0",
+        "lea-display": "github:latimer-enterprises/lea-micro/lea-display#v0.3.0",
+        "datalogger": "*"
+    },
+    "files": [
+        "basics.ts",
+        "devices.ts",
+        "meter.ts",
+        "views.ts",
+        "matrix.ts",
+        "datalog.ts",
+        "ina238.ts",
+        "powermeter.ts",
+        "helpers.ts",
+        "metercheck.ts",
+        "powerlog.ts",
+        "lessons.ts",
+        "lessonwork.ts",
+        "livelog.ts",
+        "calibration.ts",
+        "README.md",
+        "LICENSE.txt",
+        "icon.png",
+        "docs/reference/lea-smart-meter.md"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "supportedTargets": [
+        "microbit"
+    ],
+    "preferredEditor": "tsprj"
+}
