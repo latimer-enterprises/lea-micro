@@ -2,7 +2,7 @@
 
 ## v0.3.0
 
-This first public release brings the Latimer Energy Academy Energy Lab extensions and eight tutorials to teachers and students. The three extensions run on micro:bit V2 and work alone or together.
+This first public release brings the Latimer Energy Academy extensions and eight tutorials to teachers and students. The three extensions run on micro:bit V2 and work alone or together.
 
 ### Extensions
 
@@ -10,11 +10,11 @@ This first public release brings the Latimer Energy Academy Energy Lab extension
 - **LEA Display** drives OLED panels with widgets, plots and pages so students can show live readings and graphs.
 - **LEA Smart Meter** gives students two ways to work with power, energy and cost:
   - The light blocks use the micro:bit's own light sensor. Students enter how many bulbs they have, the watts of each and the price of electricity, and the blocks estimate the energy and cost.
-  - The LEA Power Meter blocks read volts, current and power from the INA238 sensor board, and they check student answers in the Energy Lab lessons.
+  - The LEA Power Meter blocks read volts, current and power from the INA238 sensor board, and they check student answers in Latimer Energy Academy lessons.
 
 ### Tutorials
 
-The eight tutorials guide students through the Energy Lab projects:
+The eight tutorials guide students through Latimer Energy Academy projects:
 
 - Take a tour of the calibration program
 - Find the cost on the Counter path

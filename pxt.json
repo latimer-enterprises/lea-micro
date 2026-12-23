@@ -1,7 +1,7 @@
 {
-    "name": "lea-energy-lab-tutorials",
+    "name": "lea-tutorials",
     "version": "0.3.0",
-    "description": "Step-by-step MakeCode tutorials for the Energy Lab starter projects",
+    "description": "Step-by-step MakeCode tutorials for Latimer Energy Academy projects",
     "license": "MIT",
     "dependencies": {
         "core": "*"
