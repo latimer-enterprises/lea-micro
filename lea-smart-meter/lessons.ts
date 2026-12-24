@@ -228,7 +228,7 @@ namespace leaPowerMeter {
 
     // ---- Set up ----
 
-    /** Set up the Counter lesson. Type the device's power in watts, how many hours it runs, and the price in cents per kWh, a kilowatt-hour. */
+    /** Set up the Counter lesson. Enter the device's power in watts, the hours it runs and the price in cents per kilowatt-hour (kWh). */
     //% blockId=lea_setup_counter
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="set up Counter: device $watts W on for $hours hours at $cents ¢ per kWh"
@@ -243,7 +243,7 @@ namespace leaPowerMeter {
         showLessonStart(["Counter", watts + " W for " + hours + " hours", cents + " cents per kWh"]);
     }
 
-    /** Set up the Converter lesson. Type your device's energy in Wh, watt-hours, and the price per kWh from an electric bill. */
+    /** Set up the Converter lesson. Enter your device's energy in watt-hours (Wh) and the price per kilowatt-hour (kWh) from an electric bill. */
     //% blockId=lea_setup_converter
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="set up Converter: my device uses $wattHours Wh, price $price $currency per kWh"
@@ -258,7 +258,7 @@ namespace leaPowerMeter {
         showLessonStart(["Converter", "My device: " + wattHours + " Wh", "Price per kWh: " + leaBase.currencySymbol(currency) + price]);
     }
 
-    /** Set up the Modeler lesson. Type the device's power in watts and how many hourly meter readings to take. */
+    /** Set up the Modeler lesson. Enter the device's power in watts and the number of hourly meter readings. */
     //% blockId=lea_setup_modeler
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="set up Modeler: device $watts W, $readings hourly readings"
@@ -272,7 +272,7 @@ namespace leaPowerMeter {
         showLessonStart(["Modeler", watts + " W device", readings + " hourly readings"]);
     }
 
-    /** Set up the log: your path, your device, the hours a day it runs and your price per kWh. The OLED then shows live readings each second. */
+    /** Set up the log and show live readings on the OLED. Enter your path, device, hours a day and price per kWh. This block needs a micro:bit V2. */
     //% blockId=lea_setup_log
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="set up log: $path path, $device, on $hours hours a day, price $price $currency per kWh"
@@ -294,7 +294,7 @@ namespace leaPowerMeter {
         }
     }
 
-    /** Set up the savings calculator. Type your area's price per kWh, a kilowatt-hour, from a bill, what the plan costs and how many years the payback runs. */
+    /** Set up the savings calculator. Enter the price per kilowatt-hour (kWh) from a bill, the plan's cost and the number of payback years. */
     //% blockId=lea_setup_savings
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="set up savings: price $price $currency per kWh, plan costs $planCost over $years years"
@@ -312,7 +312,7 @@ namespace leaPowerMeter {
         else if (years < SAVINGS_YEARS_LOWEST || years > SAVINGS_YEARS_HIGHEST) show(["Check the years:", "type a number", "from 1 to 30."], "YEARS?");
     }
 
-    /** Describe the savings plan: the watts one device saves, how long the devices run, and how many devices the school changes. */
+    /** Describe the savings plan. Enter the watts that each device saves, how long the devices run and how many devices the school changes. */
     //% blockId=lea_setup_savings_plan
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="savings plan: $wattsSaved W saved, $hoursADay hours a day, $daysAYear days a year, $devices devices"
@@ -327,7 +327,7 @@ namespace leaPowerMeter {
         current.deviceCount = devices;
     }
 
-    /** A number from the lesson's setup block, such as the hours on or the price. */
+    /** Get a number from the lesson's setup block, such as the price. */
     //% blockId=lea_setting
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="setting $setting"
@@ -341,7 +341,7 @@ namespace leaPowerMeter {
         return current.readingsWanted;
     }
 
-    /** The last payback year "show year" drew, or 0 before any; a press during a check leaves it alone. */
+    /** Get the last year that "show year" showed, or 0 before the first one. The year doesn't change during "check my answers." */
     //% blockId=lea_year_shown
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="year shown"
@@ -352,19 +352,19 @@ namespace leaPowerMeter {
 
     // ---- Measure ----
 
-    /** The device's power from the setup block, in watts. */
+    /** Get the device's power in watts, from the setup block. */
     //% blockId=lea_device_watts block="device watts"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Measure" weight=60
     export function deviceWatts(): number { return current ? current.deviceWatts : 0; }
 
-    /** The device's energy in Wh, watt-hours. After next sample device runs, it is the sample's energy; otherwise it is your device's. */
+    /** Get your device's energy in watt-hours (Wh). After you run "next sample device," this block gives the sample's energy instead. */
     //% blockId=lea_device_wh block="device watt-hours"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Measure" weight=59
     export function deviceWattHours(): number { return current ? current.deviceWattHours : 0; }
 
-    /** Move to the next sample device and show its name: a phone charge, a laptop's day, then a fridge's week. */
+    /** Switch to the next sample device and show its name and energy. The samples are a phone charge, a laptop for a day and a fridge for a week. */
     //% blockId=lea_next_sample block="next sample device"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Measure" weight=58
@@ -375,7 +375,7 @@ namespace leaPowerMeter {
         if (onOled()) basic.pause(1000);
     }
 
-    /** Go back to your own device, the one in the setup block. */
+    /** Switch back to your own device from the setup block. */
     //% blockId=lea_use_my_device block="use my device"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Measure" weight=57
@@ -384,7 +384,7 @@ namespace leaPowerMeter {
         current.sample = -1;
     }
 
-    /** Take the next hourly meter reading and show it: hour 1, then hour 2, and so on. A reading is the energy the meter counted, in Wh, watt-hours. */
+    /** Show the meter reading for the next hour, in watt-hours (Wh). The lesson works out each reading from the watts in the setup block. */
     //% blockId=lea_take_reading block="take next reading"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Measure" weight=56
@@ -397,7 +397,7 @@ namespace leaPowerMeter {
         show(["Hour " + hour, wh + " Wh"], wh + " WH");
     }
 
-    /** The meter reading taken at an hour, in Wh, watt-hours, or 0 before it is taken. */
+    /** Get the meter reading for an hour, in watt-hours (Wh). The answer is 0 if the program hasn't taken that reading. */
     //% blockId=lea_reading block="reading $hour"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% hour.defl=1
@@ -407,25 +407,25 @@ namespace leaPowerMeter {
         return current.readings[hour];
     }
 
-    /** Savings: the watts one device saves, from the savings plan block. */
+    /** Get the watts that one device saves, from the "savings plan" block. */
     //% blockId=lea_watts_saved block="watts saved"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Measure" weight=54
     export function wattsSaved(): number { return current ? current.wattsSaved : 0; }
 
-    /** Savings: the hours a day the devices run. */
+    /** Get the hours a day that the devices run, from the "savings plan" block. */
     //% blockId=lea_hours_a_day block="hours a day"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Measure" weight=53
     export function hoursADay(): number { return current ? current.hoursADay : 0; }
 
-    /** Savings: the days a year the devices run. */
+    /** Get the days a year that the devices run, from the "savings plan" block. */
     //% blockId=lea_days_a_year block="days a year"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Measure" weight=52
     export function daysAYear(): number { return current ? current.daysAYear : 0; }
 
-    /** Savings: how many devices the plan changes. */
+    /** Get the number of devices, from the "savings plan" block. */
     //% blockId=lea_device_count block="device count"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Measure" weight=51

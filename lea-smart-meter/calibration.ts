@@ -91,7 +91,7 @@ namespace leaPowerMeter {
         return run;
     }
 
-    /** Start Calibration on its start screen, once the OLED answers. Then the program's button blocks start the three questions, move between choices and lock in answers. */
+    /** Open the Calibration start screen on the OLED. Your button blocks then start the three questions, move between choices and lock in answers. */
     //% blockId=lea_cal_start block="start calibration"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Calibration" weight=100
@@ -101,7 +101,7 @@ namespace leaPowerMeter {
         showStart();
     }
 
-    /** Show a question's choices, move to the next choice, or answer "I'm sure" after locking in. On the results, switch between the path and the right answers. */
+    /** Show a question's choices, or move to the next one. After you lock in, this block answers "I'm sure." On the results, it shows the right answers. */
     //% blockId=lea_cal_next block="next choice"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Calibration" weight=90
@@ -121,7 +121,7 @@ namespace leaPowerMeter {
         }
     }
 
-    /** Move back a choice, back from the first choice to the question, or answer "I think so" after locking in. */
+    /** Go back one choice, or go from the first choice to the question. After you lock in, this block answers "I think so." */
     //% blockId=lea_cal_previous block="previous choice"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Calibration" weight=85
@@ -139,7 +139,7 @@ namespace leaPowerMeter {
         } else if (run.screen == CalibrationScreen.Confidence) answerConfidenceLevel("THINK SO");
     }
 
-    /** Lock in the choice on screen, or answer "I'm guessing" after locking in. */
+    /** Lock in the choice on the screen. When the screen asks how sure you are, this block answers "I'm guessing." */
     //% blockId=lea_cal_lock block="lock in answer"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Calibration" weight=80
@@ -150,7 +150,7 @@ namespace leaPowerMeter {
         else if (run.screen == CalibrationScreen.Confidence) answerConfidenceLevel("GUESSING");
     }
 
-    /** True when Calibration shows that screen, such as the start screen. */
+    /** Check whether Calibration shows this screen now, such as the start screen. */
     //% blockId=lea_cal_shows block="calibration shows $screen"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Calibration" weight=95
@@ -173,7 +173,7 @@ namespace leaPowerMeter {
         show(["Calibration", "A    start questions", "A+B  sensor check"], "");
     }
 
-    /** On the start screen, show the temperature in °F or °C, degrees Fahrenheit or Celsius, and the light level from 0 to 255. */
+    /** On the start screen, show the temperature in °F or °C and the light level from 0 to 255. */
     //% blockId=lea_cal_sensors block="show sensor check in $unit"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Calibration" weight=93

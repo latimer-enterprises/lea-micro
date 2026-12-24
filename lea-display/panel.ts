@@ -30,7 +30,7 @@ namespace leaDisplay {
         Unavailable,
     }
 
-    /** Open an OLED panel, ready to arrange widgets on page zero. */
+    /** Open a 128x64 OLED screen with an SSD1306 chip. The screen's I2C address must be 0x3C. */
     //% blockId=lea_display_open_oled_panel
     //% help=github:lea-display/docs/reference/lea-display
     //% block="open OLED panel"
@@ -39,7 +39,7 @@ namespace leaDisplay {
         return new LeaPanel(oledDriver());
     }
 
-    /** Open a 16x2 character panel, ready to arrange widgets on page zero. */
+    /** Open a 16x2 LCD screen, which shows 2 lines of 16 characters. The screen's I2C address must be 0x27. */
     //% blockId=lea_display_open_lcd_panel
     //% help=github:lea-display/docs/reference/lea-display
     //% block="open LCD panel"
@@ -48,7 +48,7 @@ namespace leaDisplay {
         return new LeaPanel(lcdDriver());
     }
 
-    /** Write text directly on a line, with no widget or page setup. */
+    /** Write text on a line of the screen. Line 1 is the top line. Write empty text to clear the line. */
     //% blockId=lea_display_write_text
     //% help=github:lea-display/docs/reference/lea-display
     //% block="write text $text on line $line of $panel"
@@ -60,7 +60,7 @@ namespace leaDisplay {
         if (panel) panel.writeLine(line, text);
     }
 
-    /** Write a number directly on a line, rounded to two decimals and with no unit. */
+    /** Write a number on a line of the screen, rounded to two decimals. Line 1 is the top line. */
     //% blockId=lea_display_write_number
     //% help=github:lea-display/docs/reference/lea-display
     //% block="write number $value on line $line of $panel"
@@ -74,7 +74,7 @@ namespace leaDisplay {
         panel.writeLine(line, text);
     }
 
-    /** Whether the panel still answers, so a program can say a panel went quiet. */
+    /** Check whether the screen responded the last time the program drew on it. If not, check its wires and address, then restart the program. */
     //% blockId=lea_display_panel_ready
     //% help=github:lea-display/docs/reference/lea-display
     //% block="panel $panel is ready"
@@ -84,7 +84,7 @@ namespace leaDisplay {
         return panel.ready();
     }
 
-    /** What a panel is doing now: cleared, showing, or unavailable. */
+    /** Get the panel's state: cleared (nothing to show), showing, or unavailable (the screen didn't respond). */
     //% blockId=lea_display_panel_state
     //% help=github:lea-display/docs/reference/lea-display
     //% block="state of panel $panel"
@@ -94,7 +94,7 @@ namespace leaDisplay {
         return panel.state;
     }
 
-    /** Choose how a panel arranges its widgets, keeping their content. */
+    /** Choose rows, columns or a grid for the widgets on a panel. */
     //% blockId=lea_display_set_layout
     //% help=github:lea-display/docs/reference/lea-display
     //% block="arrange panel $panel in $layout"
@@ -103,7 +103,7 @@ namespace leaDisplay {
         if (panel) panel.layout = layout;
     }
 
-    /** Set the page count, which returns the panel to the first page. */
+    /** Set how many pages the panel has, and go back to the first page. */
     //% blockId=lea_display_set_pages
     //% help=github:lea-display/docs/reference/lea-display
     //% block="give panel $panel $pages pages"
@@ -116,7 +116,7 @@ namespace leaDisplay {
         panel.pageSince = control.millis();
     }
 
-    /** Turn the pages on their own, every so many seconds. */
+    /** Choose whether the pages turn on their own, and how many seconds each page stays. Pages turn only when your program runs "refresh." */
     //% blockId=lea_display_set_page_scroll
     //% help=github:lea-display/docs/reference/lea-display
     //% block="turn panel $panel pages $scrolls every $seconds s"
@@ -130,7 +130,7 @@ namespace leaDisplay {
         panel.pageSince = control.millis();
     }
 
-    /** Show one page, counting from zero. */
+    /** Choose the page to show. The first page is page 0. Run "refresh" to draw the page. */
     //% blockId=lea_display_show_page
     //% help=github:lea-display/docs/reference/lea-display
     //% block="show page $page on $panel"
@@ -142,7 +142,7 @@ namespace leaDisplay {
         panel.pageSince = control.millis();
     }
 
-    /** Show the next page, wrapping to the first after the last. */
+    /** Go to the next page, or go back to the first page after the last one. Run "refresh" to draw the page. */
     //% blockId=lea_display_turn_page
     //% help=github:lea-display/docs/reference/lea-display
     //% block="turn to the next page of $panel"
@@ -151,7 +151,7 @@ namespace leaDisplay {
         if (panel && panel.ready()) panel.turnPage();
     }
 
-    /** Add a labelled reading; a panel with no room leaves its page unchanged. */
+    /** Add a widget, which shows a label and a value. Pages and positions count from 0. If the widget doesn't fit, the page stays the same. */
     //% blockId=lea_display_add_widget
     //% help=github:lea-display/docs/reference/lea-display
     //% block="add $label at $position on page $page of $panel in $size text"
@@ -162,7 +162,7 @@ namespace leaDisplay {
         if (panel) panel.addWidget(page, position, label, size);
     }
 
-    /** Change the label at a position on the page the panel shows. */
+    /** Change the label of the widget at this position on the current page. */
     //% blockId=lea_display_set_widget_label
     //% help=github:lea-display/docs/reference/lea-display
     //% block="label $position on $panel is $text"
@@ -174,7 +174,7 @@ namespace leaDisplay {
         panel.state = LeaPanelState.Showing;
     }
 
-    /** Give the widget at a position the value it prints. */
+    /** Set the value of the widget at this position on the current page. Run "refresh" to draw the value. */
     //% blockId=lea_display_set_widget_value
     //% help=github:lea-display/docs/reference/lea-display
     //% block="value $position on $panel is $value"
@@ -214,7 +214,7 @@ namespace leaDisplay {
         if (widget) widget.unit = unit;
     }
 
-    /** Choose the unit the widget at a position prints, such as W or kWh. */
+    /** Choose the unit for the widget at this position on the current page, such as W or kWh. */
     //% blockId=lea_display_set_widget_unit
     //% help=github:lea-display/docs/reference/lea-display
     //% block="unit $position on $panel is $unit"
@@ -224,7 +224,7 @@ namespace leaDisplay {
         if (widget) widget.unit = unit;
     }
 
-    /** Change a widget's text size; a size the panel cannot hold is ignored. */
+    /** Change how much room a widget gets, from small to extra large. The letters don't get bigger. If the new size doesn't fit, nothing changes. */
     //% blockId=lea_display_set_widget_size
     //% help=github:lea-display/docs/reference/lea-display
     //% block="size $position on $panel is $size"
@@ -237,7 +237,7 @@ namespace leaDisplay {
         widget.size = size;
     }
 
-    /** Let a label wider than its line scroll across the panel. */
+    /** Choose whether text that is too long for its line scrolls. The text moves one character each time the program runs "refresh." */
     //% blockId=lea_display_set_widget_scroll
     //% help=github:lea-display/docs/reference/lea-display
     //% block="scroll $position on $panel $scrolls"
@@ -248,7 +248,7 @@ namespace leaDisplay {
         if (widget) widget.scrolls = scrolls;
     }
 
-    /** Add a plot to a page, and return its index, or -1 when refused. */
+    /** Add a plot to a page and get its number, which the other plot blocks use. The number is -1 if the panel can't add the plot. */
     //% blockId=lea_display_add_series
     //% help=github:lea-display/docs/reference/lea-display
     //% block="plot $label on page $page of $panel as $kind for $window points in $unit"
@@ -262,7 +262,7 @@ namespace leaDisplay {
         return panel.addSeries(page, label, kind, window, unit);
     }
 
-    /** Add the newest value to a plot, which draws only its window. */
+    /** Add a value to a plot. The plot shows only its newest points, up to the number you chose. */
     //% blockId=lea_display_plot_point
     //% help=github:lea-display/docs/reference/lea-display
     //% block="add $value to plot $seriesIndex on $panel"
@@ -281,7 +281,7 @@ namespace leaDisplay {
         if (series) series.label = label;
     }
 
-    /** Empty one plot, so a reset does not leave the old curve behind. */
+    /** Remove every point from a plot. Run "refresh" to update the screen. */
     //% blockId=lea_display_clear_series
     //% help=github:lea-display/docs/reference/lea-display
     //% block="clear plot $seriesIndex on $panel"
@@ -291,7 +291,7 @@ namespace leaDisplay {
         if (series) series.clear();
     }
 
-    /** Remove every widget and every plot, so the panel is ready again. */
+    /** Remove all text, widgets and plots from the panel. The screen changes the next time the program draws on it. */
     //% blockId=lea_display_clear_panel
     //% help=github:lea-display/docs/reference/lea-display
     //% block="clear panel $panel"
@@ -300,7 +300,7 @@ namespace leaDisplay {
         if (panel) panel.clear();
     }
 
-    /** Draw the page the panel shows, and turn it when its dwell is due. */
+    /** Draw the current page on the screen. Run this block again to show new values, turn pages on a timer and scroll long text. */
     //% blockId=lea_display_refresh
     //% help=github:lea-display/docs/reference/lea-display
     //% block="refresh $panel"

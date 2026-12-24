@@ -40,7 +40,7 @@ music.play(music.builtInPlayableMelody(Melodies.PowerUp), music.PlaybackMode.InB
 
 ## Button A
 
-On the start screen, pressing **A** runs ``||leaPowerMeter:start questions||`` and plays a hello sound. During the questions, pressing **A** moves to the ``||leaPowerMeter:next choice||``.
+On the start screen, press **A** to run ``||leaPowerMeter:start questions||`` and play a hello sound. During the questions, press **A** to move to the ``||leaPowerMeter:next choice||``.
 
 ```blocks
 // @highlight
@@ -71,7 +71,7 @@ music.play(music.builtInPlayableMelody(Melodies.PowerUp), music.PlaybackMode.InB
 
 ## Button B
 
-Pressing **B** goes back to the ``||leaPowerMeter:previous choice||`` and plays a low beep.
+Press **B** to go back to the ``||leaPowerMeter:previous choice||`` and play a low beep.
 
 ```blocks
 input.onButtonPressed(Button.A, function () {
@@ -102,7 +102,7 @@ music.play(music.builtInPlayableMelody(Melodies.PowerUp), music.PlaybackMode.InB
 
 ## Button A+B
 
-On the start screen, pressing **A+B** runs ``||leaPowerMeter:show sensor check in °F||``. During the questions, pressing **A+B** runs ``||leaPowerMeter:lock in answer||`` and plays a happy sound.
+On the start screen, press **A+B** to run ``||leaPowerMeter:show sensor check in °F||``. During the questions, press **A+B** to run ``||leaPowerMeter:lock in answer||`` and play a happy sound.
 
 ```blocks
 input.onButtonPressed(Button.A, function () {
@@ -140,7 +140,7 @@ Download the program to the micro:bit. Press **A+B** to check the sensors, then 
 - Modeler
 
 ```package
-lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.3.0
+lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.4.0
 ```
 
 ```template

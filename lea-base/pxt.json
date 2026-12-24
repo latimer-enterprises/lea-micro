@@ -1,7 +1,7 @@
 {
     "name": "lea-base",
-    "version": "0.3.0",
-    "description": "Stopwatch, timer, units and the measured log every LEA lesson shares",
+    "version": "0.4.0",
+    "description": "Stopwatch, timer, units and a data log that your program can read as CSV text",
     "license": "MIT",
     "dependencies": {
         "core": "*"

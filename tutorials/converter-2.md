@@ -1,11 +1,11 @@
-# Price your device on the Converter path
+# Calculate your device's cost on the Converter path
 
 ### @diffs true
 ### @explicitHints true
 
-## Price your device @showdialog
+## Calculate your device's cost @showdialog
 
-In this tutorial, you'll find what your own device costs. Your code for **A** already finds the kWh, or kilowatt-hours, for three sample devices. Now you'll code **B** to do the same for your device and find its cost, then press **A+B** to check your answers.
+In this tutorial, you'll calculate how much your device's energy costs. Your code for **A** already calculates the kWh, or kilowatt-hours, that three sample devices use. Now you'll code **B** to calculate the kWh your device uses and the cost of that energy. Then you'll press **A+B** to check your answers.
 
 ## Use your device
 
@@ -83,7 +83,7 @@ leaPowerMeter.setResult(leaPowerMeter.LessonResult.Cost, leaPowerMeter.setting(l
 
 ## Show the cost
 
-The micro:bit rounds a cost under 1 cent to 0, so your code shows a message instead. Add an ``||logic:if then else||`` block under ``||leaPowerMeter:set cost to||``.
+When the cost is less than 1 cent, your code will show a message instead of a number. Add an ``||logic:if then else||`` block under ``||leaPowerMeter:set cost to||``.
 
 - If ``||leaPowerMeter:cost||`` is less than **0.01**, show the text **UNDER 1 CENT**.
 - Otherwise, ``||leaPowerMeter:show cost||``.
@@ -130,7 +130,7 @@ Download your code to the micro:bit. Press **B**, then **A+B**.
 - A **Clue** screen shows what to fix. Change your blocks, download your code again, and check again.
 
 ```package
-lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.3.0
+lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.4.0
 ```
 
 ```template

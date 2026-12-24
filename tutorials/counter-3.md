@@ -7,9 +7,9 @@
 
 In this tutorial, you'll build a loop that adds up your device's energy each minute. Then you'll predict how much energy your device uses in an hour and in a day. The starter already does three things:
 
-- The setup block starts the live meter.
-- Pressing **A** changes the meter's screen.
-- Pressing **A+B** checks your predictions.
+- It starts the live meter.
+- It changes the meter's screen when you press **A**.
+- It checks your predictions when you press **A+B**.
 
 ## Start at zero
 
@@ -49,7 +49,7 @@ basic.forever(function () {
 })
 ```
 
-## Find the minute energy
+## Calculate the minute energy
 
 Under ``||basic:change minute by 1||``, add ``||leaPowerMeter:set minute energy to||``. The minute energy is the Wh, or watt-hours, your device uses in one minute. Build its value from these blocks:
 
@@ -131,7 +131,7 @@ basic.forever(function () {
 })
 ```
 
-## Find Wh an hour
+## Calculate the Wh an hour
 
 Add ``||leaPowerMeter:set Wh an hour to||``. Build its value from these blocks:
 
@@ -169,7 +169,7 @@ leaPowerMeter.setResult(leaPowerMeter.LessonResult.WhAnHour, 0 * 0)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.WhAnHour, minute)
 ```
 
-## Find Wh a day
+## Calculate the Wh a day
 
 Add ``||leaPowerMeter:set Wh a day to||``. Build its value from these blocks:
 
@@ -220,7 +220,7 @@ Your partner's micro:bit runs the **partner logger** program, which your teacher
 - Press **B** on your partner's micro:bit to log the light level.
 
 ```package
-lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.3.0
+lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.4.0
 ```
 
 ```template

@@ -1,12 +1,17 @@
 {
-    "name": "lea-tutorials",
-    "version": "0.3.0",
-    "description": "Step-by-step MakeCode tutorials for Latimer Energy Academy projects",
+    "name": "lea-micro",
+    "version": "0.4.0",
+    "description": "Latimer Energy Academy blocks for micro:bit V2: timing, display readings, light energy estimates and power measurement with an INA238 board.",
     "license": "MIT",
     "dependencies": {
-        "core": "*"
+        "core": "*",
+        "lea-base": "github:latimer-enterprises/lea-micro/lea-base#v0.4.0",
+        "lea-display": "github:latimer-enterprises/lea-micro/lea-display#v0.4.0",
+        "lea-smart-meter": "github:latimer-enterprises/lea-micro/lea-smart-meter#v0.4.0"
     },
     "files": [
+        "README.md",
+        "icon.png",
         "tutorials/calibration.md",
         "tutorials/converter-2.md",
         "tutorials/converter-3.md",
@@ -15,6 +20,9 @@
         "tutorials/modeler-2.md",
         "tutorials/modeler-3.md",
         "tutorials/savings.md"
+    ],
+    "testFiles": [
+        "test.ts"
     ],
     "supportedTargets": [
         "microbit"

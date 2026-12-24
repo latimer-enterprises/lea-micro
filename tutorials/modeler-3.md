@@ -7,9 +7,9 @@
 
 In this tutorial, you'll build a loop that adds up your device's energy each minute. Then you'll predict when your device's total reaches 1 Wh, or watt-hour, and 1 kWh, or kilowatt-hour. The starter already does three things:
 
-- The setup block starts the live meter.
-- Pressing **A** changes the meter's screen.
-- Pressing **A+B** checks your predictions.
+- It starts the live meter.
+- It changes the meter's screen when you press **A**.
+- It checks your predictions when you press **A+B**.
 
 ## Start at zero
 
@@ -49,7 +49,7 @@ basic.forever(function () {
 })
 ```
 
-## Find the minute energy
+## Calculate the minute energy
 
 Under ``||basic:change minute by 1||``, add ``||leaPowerMeter:set minute energy to||``. The minute energy is the Wh, or watt-hours, your device uses in one minute. Build its value from these blocks:
 
@@ -131,9 +131,9 @@ basic.forever(function () {
 })
 ```
 
-## Find the minute of 1 Wh
+## Calculate the minute of 1 Wh
 
-Add ``||leaPowerMeter:set minute of 1 Wh to||``. First, use ``||leaPowerMeter:total||`` and the **minute** variable to find the Wh your device adds each minute. Then find how many minutes your device takes to add **1** Wh.
+Add ``||leaPowerMeter:set minute of 1 Wh to||``. First, use ``||leaPowerMeter:total||`` and the **minute** variable to calculate the Wh your device uses each minute. Then calculate how many minutes your device takes to use **1** Wh.
 
 ```blocks
 input.onButtonPressed(Button.A, function () {
@@ -163,16 +163,16 @@ leaPowerMeter.setResult(leaPowerMeter.LessonResult.MinuteOf1Wh, 0 / 0)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.MinuteOf1Wh, minute)
 ```
 
-## Find the days to 1 kWh
+## Calculate the days to 1 kWh
 
-Add ``||leaPowerMeter:set days to 1 kWh to||``. First, find the Wh your device uses each day from these blocks:
+Add ``||leaPowerMeter:set days to 1 kWh to||``. First, use these blocks to calculate the Wh your device uses each day:
 
 - ``||leaPowerMeter:total||``.
 - The **minute** variable.
 - The number **60**.
 - ``||leaPowerMeter:setting hours on||``.
 
-Then find how many days your device takes to reach **1000** Wh, which is 1 kWh.
+Then calculate how many days your device takes to use **1000** Wh, which is 1 kWh.
 
 ```blocks
 input.onButtonPressed(Button.A, function () {
@@ -220,7 +220,7 @@ Your partner's micro:bit runs the **partner logger** program, which your teacher
 - Press **B** on your partner's micro:bit to log the light level.
 
 ```package
-lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.3.0
+lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.4.0
 ```
 
 ```template

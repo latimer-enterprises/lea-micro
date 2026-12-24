@@ -286,7 +286,7 @@ namespace leaPowerMeter {
     let modelerHandler: (firstHour: number, firstWh: number, secondHour: number, secondWh: number) => void = null;
     let given = NaN;
 
-    /** Code the Counter math here: the check gives a power and hours, and wants watt-hours. */
+    /** Put your Counter math in this block. The Meter Check gives you watts and hours, and your answer must be in watt-hours. */
     //% blockId=lea_power_on_counter_check blockHidden=true
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="when Meter Check asks Counter $power $hours"
@@ -296,7 +296,7 @@ namespace leaPowerMeter {
         counterHandler = handler;
     }
 
-    /** Code the Converter math here: the check gives watt-hours, and wants kilowatt-hours. */
+    /** Put your Converter math in this block. The Meter Check gives you watt-hours, and your answer must be in kilowatt-hours. */
     //% blockId=lea_power_on_converter_check blockHidden=true
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="when Meter Check asks Converter $wattHours"
@@ -306,7 +306,7 @@ namespace leaPowerMeter {
         converterHandler = handler;
     }
 
-    /** Code the cost here: the check gives watt-hours and a price per kWh, and wants dollars. */
+    /** Put your cost math in this block. The Meter Check gives you watt-hours and a price per kWh, and your answer must be in dollars. */
     //% blockId=lea_power_on_cost_check blockHidden=true
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="when Meter Check asks Converter cost $wattHours $price"
@@ -316,7 +316,7 @@ namespace leaPowerMeter {
         costHandler = handler;
     }
 
-    /** Code the Modeler math here: the check gives two readings, and wants watt-hours per hour. */
+    /** Put your Modeler math in this block. The Meter Check gives you two readings and their hours, and your answer must be in watt-hours per hour. */
     //% blockId=lea_power_on_modeler_check blockHidden=true
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="when Meter Check asks Modeler $firstHour $firstWh $secondHour $secondWh"
@@ -326,7 +326,7 @@ namespace leaPowerMeter {
         modelerHandler = handler;
     }
 
-    /** Give the Meter Check your answer, from inside its "when Meter Check asks" block. */
+    /** Give your answer to the Meter Check. Use this block inside a "when Meter Check asks" block. */
     //% blockId=lea_power_answer_check blockHidden=true
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="answer Meter Check with $value"
@@ -354,7 +354,7 @@ namespace leaPowerMeter {
         return c;
     }
 
-    /** Ask your path's question with the check's own numbers, then say whether your code got it right. */
+    /** Ask a question for your path, then show whether your code got it right. */
     //% blockId=lea_power_start_check blockHidden=true
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="start Meter Check for $path"

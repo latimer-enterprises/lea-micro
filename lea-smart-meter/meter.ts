@@ -176,7 +176,7 @@ namespace leaSmartMeter {
         }
     }
 
-    /** Create a fraction device, such as a light sensor reading zero to full scale. */
+    /** Create a device that a sensor measures, such as a light. Enter the sensor's highest reading, the watts of one unit and the number of units. */
     //% blockId=lea_meter_create_device block="create device $name full scale $fullScale unit watts $unitPowerW units $unitCount" group="Setup"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% name.defl="light" fullScale.min=1 fullScale.defl=255 unitPowerW.min=10 unitPowerW.max=60 unitPowerW.defl=25 unitCount.min=1 unitCount.max=1000 unitCount.defl=1
@@ -187,7 +187,7 @@ namespace leaSmartMeter {
         return device;
     }
 
-    /** Create a plug that reports watts itself, with its own rated load. */
+    /** Create a device that reports its own power, such as a smart plug. Enter the highest power it can use, in watts. */
     //% blockId=lea_meter_create_direct_device block="create direct device $name rated $ratedPowerW W" group="Setup"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% name.defl="plug" ratedPowerW.min=1 ratedPowerW.max=100000 ratedPowerW.defl=60
@@ -195,7 +195,7 @@ namespace leaSmartMeter {
         return new LeaDevice(name, LeaDeviceMode.Direct, ratedPowerW, Math.max(1, ratedPowerW), 1);
     }
 
-    /** Change the watts one unit draws. */
+    /** Change how many watts one unit uses. Enter 10 to 60 watts. */
     //% blockId=lea_meter_set_unit_power block="set $device unit power to $watts W" group="Setup"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% watts.min=10 watts.max=60 watts.defl=25
@@ -203,7 +203,7 @@ namespace leaSmartMeter {
         device.setUnitPower(watts);
     }
 
-    /** Change how many units the load holds. */
+    /** Change how many units the device has, such as the number of bulbs. Enter 1 to 1,000. */
     //% blockId=lea_meter_set_unit_count block="set $device unit count to $count" group="Setup"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% count.min=1 count.max=1000 count.defl=1
@@ -211,7 +211,7 @@ namespace leaSmartMeter {
         device.setUnitCount(count);
     }
 
-    /** Create a meter for a device, using 0.15 dollars per kWh when the tariff is zero. */
+    /** Create a meter for a device and set the price per kWh. If you enter 0, the meter uses 0.15 dollars. */
     //% blockId=lea_meter_create_meter block="create meter for $device at $tariffPerKwh dollars per kWh" group="Setup"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% tariffPerKwh.min=0 tariffPerKwh.max=10 tariffPerKwh.defl=0.15
@@ -220,7 +220,7 @@ namespace leaSmartMeter {
         return new LeaMeter(device, perKwh, leaBase.LeaCurrency.Usd);
     }
 
-    /** Set the tariff, held between one cent and ten dollars per kilowatt-hour. */
+    /** Set the price per kWh, from 0.01 to 10 dollars. */
     //% blockId=lea_meter_set_tariff block="set $meter tariff to $perKwh dollars per kWh" group="Setup"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% perKwh.min=0.01 perKwh.max=10 perKwh.defl=0.15
@@ -228,7 +228,7 @@ namespace leaSmartMeter {
         meter.tariffPerKwh = Math.max(minTariffPerKwh, Math.min(maxTariffPerKwh, perKwh));
     }
 
-    /** Read the device in its own units, add the energy since the last reading, and stamp the clock. */
+    /** Record the device's reading and the temperature in °C. The meter also adds the energy used since the last reading. */
     //% blockId=lea_meter_measure block="measure $meter reading $reading temperature $temperatureC C" group="Meter"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function measure(meter: LeaMeter, reading: number, temperatureC: number): void {
@@ -239,51 +239,51 @@ namespace leaSmartMeter {
         }
     }
 
-    /** Read a plug in watts, add the energy since the last reading, and stamp the clock. */
+    /** Record the device's power in watts and the temperature in °C. The meter also adds the energy used since the last reading. */
     //% blockId=lea_meter_measure_direct block="measure $meter direct $watts W temperature $temperatureC C" group="Meter"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function measureDirect(meter: LeaMeter, watts: number, temperatureC: number): void {
         meter.measureDirect(watts, temperatureC);
     }
 
-    /** The meter's power in watts. */
+    /** Get the power from the latest reading in watts (W). */
     //% blockId=lea_meter_power_watts block="$meter power in W" group="Meter"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function powerWatts(meter: LeaMeter): number { return meter.powerW; }
 
-    /** The meter's power in kilowatts. */
+    /** Get the power from the latest reading in kilowatts (kW). */
     //% blockId=lea_meter_power_kilowatts block="$meter power in kW" group="Meter"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function powerKilowatts(meter: LeaMeter): number { return meter.powerKw; }
 
-    /** The meter's energy total in watt-hours. */
+    /** Get the total energy so far in watt-hours (Wh). */
     //% blockId=lea_meter_energy_watt_hours block="$meter energy in Wh" group="Meter"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function energyWattHours(meter: LeaMeter): number { return meter.totalWattHours; }
 
-    /** The meter's energy total in kilowatt-hours. */
+    /** Get the total energy so far in kilowatt-hours (kWh). */
     //% blockId=lea_meter_energy_kilowatt_hours block="$meter energy in kWh" group="Meter"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function energyKilowattHours(meter: LeaMeter): number { return meter.energyKwh; }
 
-    /** The meter's cost in the chosen currency. */
+    /** Get the cost so far as a number in the chosen currency. */
     //% blockId=lea_meter_cost block="$meter cost" group="Meter"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function costDollars(meter: LeaMeter): number { return meter.cost; }
 
-    /** The meter's cost written with its currency symbol. */
+    /** Get the cost so far as text with its currency symbol. */
     //% blockId=lea_meter_cost_text block="$meter cost with symbol" group="Meter"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function costText(meter: LeaMeter): string { return meter.costText; }
 
-    /** Choose the currency the meter prices in. */
+    /** Choose the currency for the meter's cost. */
     //% blockId=lea_meter_set_currency block="price $meter in $currency" group="Setup"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function setMeterCurrency(meter: LeaMeter, currency: leaBase.LeaCurrency): void {
         meter.currency = currency;
     }
 
-    /** Clear the totals and the reading, keep the tariff and the device, and stamp the clock. */
+    /** Set the energy, the cost and the latest reading back to zero. The meter keeps its device and its price. */
     //% blockId=lea_meter_reset block="reset $meter" group="Meter"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function resetMeter(meter: LeaMeter): void {
@@ -297,7 +297,7 @@ namespace leaSmartMeter {
         meter.device.clearReading();
     }
 
-    /** The energy unit a meter prints, so a panel can choose its unit. */
+    /** Get the unit that the meter uses for energy: Wh or kWh. */
     //% blockId=lea_meter_energy_unit
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="the energy unit of $meter"
@@ -306,7 +306,7 @@ namespace leaSmartMeter {
         return meter.energyUnit;
     }
 
-    /** The surface a meter draws on, matrix or panel. */
+    /** Get the display that the meter uses: the LED matrix or the OLED. */
     //% blockId=lea_meter_surface
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="the display surface of $meter"
@@ -315,7 +315,7 @@ namespace leaSmartMeter {
         return meter.surface;
     }
 
-    /** Update a fraction reading's power without changing the energy total. */
+    /** Update a device's power from a sensor reading without adding energy. Use this block with a device from the "create device" block. */
     //% blockId=lea_meter_plot_fraction
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="plot $device reading $reading"
@@ -325,7 +325,7 @@ namespace leaSmartMeter {
         if (device.mode === LeaDeviceMode.Fraction) device.setFractionReading(reading);
     }
 
-    /** Reset the meter and empty the measured log, in one block. */
+    /** Reset the meter and delete every row in the log. */
     //% blockId=lea_meter_reset_program
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="reset program meter $meter log $log"
@@ -335,7 +335,7 @@ namespace leaSmartMeter {
         leaBase.clearLog(log);
     }
 
-    /** The measured log as CSV, ready for a teacher to export. */
+    /** Get the meter's log as CSV, which is text that a spreadsheet can open. */
     //% blockId=lea_meter_log_csv
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="log of $meter as CSV"
@@ -344,32 +344,32 @@ namespace leaSmartMeter {
         return meter.logTable.toCsv();
     }
 
-    /** Put the meter on its energy view. */
+    /** Switch the meter to its energy view. */
     //% blockId=lea_meter_show_energy block="show $meter energy" group="Views"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function showMeterEnergy(meter: LeaMeter): void { meter.view = LeaDisplayView.Energy; }
 
-    /** Put the meter on its cost view. */
+    /** Switch the meter to its cost view. */
     //% blockId=lea_meter_show_cost block="show $meter cost" group="Views"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function showMeterCost(meter: LeaMeter): void { meter.view = LeaDisplayView.Cost; }
 
-    /** Put the meter on its temperature view. */
+    /** Switch the meter to its temperature view. */
     //% blockId=lea_meter_show_temperature block="show $meter temperature" group="Views"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function showMeterTemperature(meter: LeaMeter): void { meter.view = LeaDisplayView.Temperature; }
 
-    /** Put the meter back on its power bar. */
+    /** Switch the meter to its power view. */
     //% blockId=lea_meter_show_graph block="show $meter bar graph" group="Views"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function showMeterGraph(meter: LeaMeter): void { meter.view = LeaDisplayView.Graph; }
 
-    /** Return the meter to its power bar from any other view. */
+    /** Switch the meter back to its power view from any other view. */
     //% blockId=lea_meter_dismiss_view block="dismiss $meter view" group="Views"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function dismissMeterView(meter: LeaMeter): void { meter.view = LeaDisplayView.Graph; }
 
-    /** Draw the current view: the bar for power, or the label of another view. */
+    /** Draw the current view on the LED matrix. The power view adds a column to the chart, and the other views scroll their label. */
     //% blockId=lea_meter_draw_view block="draw $meter view on matrix" group="Views"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function drawView(meter: LeaMeter): void {
@@ -380,12 +380,12 @@ namespace leaSmartMeter {
         }
     }
 
-    /** How many of the five matrix columns the bar lights. */
+    /** Get the power as a number from 0 to 5, where 5 is the device's full power. */
     //% blockId=lea_meter_bar_columns block="$meter bar columns" group="Views"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function barColumns(meter: LeaMeter): number { return meter.barColumns; }
 
-    /** The short label of the meter's current view. */
+    /** Get the short label of the current view: Wh, USD or F. The power view has no label. */
     //% blockId=lea_meter_view_label block="$meter view label" group="Views"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     export function viewLabel(meter: LeaMeter): string { return meter.viewLabel; }

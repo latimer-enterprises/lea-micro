@@ -174,7 +174,7 @@ namespace leaPowerMeter {
         return signShown;
     }
 
-    /** Start the meter for a USB device at 5 volts or the fridge at 12 volts. The device you pick sets the meter's range. */
+    /** Start the meter for a 5-volt USB device or the 12-volt fridge. Your choice sets how much current the meter can measure. */
     //% blockId=lea_power_start_meter
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="start meter for $device"
@@ -234,7 +234,7 @@ namespace leaPowerMeter {
         takeReading();
     }
 
-    /** The power the meter reads now, in watts or kilowatts. */
+    /** Read the power that the device uses now, in watts (W) or kilowatts (kW). */
     //% blockId=lea_power_power
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="power in $unit"
@@ -245,7 +245,7 @@ namespace leaPowerMeter {
         return unit == PowerUnit.Kilowatts ? m.powerKw : m.powerW;
     }
 
-    /** The voltage across the device, in volts. */
+    /** Read the voltage across the device, in volts (V). */
     //% blockId=lea_power_voltage
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="voltage (V)"
@@ -254,7 +254,7 @@ namespace leaPowerMeter {
         return takeReading().volts;
     }
 
-    /** The current the device draws, in milliamps or amps. */
+    /** Read the current that the device draws, in milliamps (mA) or amps (A). */
     //% blockId=lea_power_current
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="current in $unit"
@@ -265,7 +265,7 @@ namespace leaPowerMeter {
         return unit == CurrentUnit.Amps ? m.currentA : m.currentMa;
     }
 
-    /** The voltage across the meter's shunt, a small resistor the current flows through, in millivolts or volts. */
+    /** Read the voltage across the shunt in millivolts (mV) or volts (V). The shunt is a small resistor on the meter that the current flows through. */
     //% blockId=lea_power_shunt
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="shunt voltage in $unit"
@@ -276,7 +276,7 @@ namespace leaPowerMeter {
         return unit == ShuntUnit.Volts ? m.shuntV : m.shuntMv;
     }
 
-    /** True while the meter answers. It is false before start meter runs and while the meter is unplugged. */
+    /** Check whether the meter responded the last time the program used it. The answer is false before "start meter" runs. */
     //% blockId=lea_power_ready
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="meter is ready"
@@ -285,7 +285,7 @@ namespace leaPowerMeter {
         return meter().status == MeterStatus.Ready;
     }
 
-    /** Older programs picked a screen here; every lesson now waits for the OLED instead. */
+    /** Wait for the OLED to respond. Older programs use this block, and new programs use "use the OLED screen" instead. */
     //% blockId=lea_power_use_screen blockHidden=true
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="use screen $kind"
@@ -294,7 +294,7 @@ namespace leaPowerMeter {
         requireScreen();
     }
 
-    /** Wait until the OLED, the small screen wired to the micro:bit, answers. Until it does, the LED matrix asks you to plug it in. */
+    /** Wait for the OLED, the small screen wired to the micro:bit. Until the OLED responds, the LED matrix scrolls PLUG IN SCREEN. */
     //% blockId=lea_power_use_oled block="use the OLED screen"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Set up" weight=94

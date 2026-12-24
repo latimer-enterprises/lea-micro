@@ -17,7 +17,7 @@ function differs(a: number, b: number): boolean {
 }
 
 /** True when two numbers match to a thousandth. */
-function near(a: number, b: number): boolean {
+function nearLesson(a: number, b: number): boolean {
     return Math.abs(a - b) < 0.001
 }
 
@@ -246,7 +246,7 @@ leaPowerMeter.showYear(1)
 control.assert(leaPowerMeter.lastShown().join("|") == "Year 1|Saved so far:|-$154.40|kWh so far:|2160 kWh|B: next year" && lesson.yearShown == 1 && leaPowerMeter.yearShown() == 1,
     "a year shows the money and energy saved so far, then the next year's button")
 checkWith("A", 3)
-control.assert(lesson.checks.length == 3 && near(lesson.checks[1].key, -154.4) && near(lesson.checks[2].key, 2160) && leaPowerMeter.answersAreRight(),
+control.assert(lesson.checks.length == 3 && nearLesson(lesson.checks[1].key, -154.4) && nearLesson(lesson.checks[2].key, 2160) && leaPowerMeter.answersAreRight(),
     "the totals are graded at the latest year shown")
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.SavedSoFar, 1228)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.KwhSavedSoFar, 10800)
@@ -260,15 +260,15 @@ leaPowerMeter.showYear(6)
 control.assert(leaPowerMeter.yearShown() == 5 && leaPowerMeter.lastShown()[0] != "Year 6", "year shown stays put while a check asks")
 resumeLesson()
 checkWith("A", 3)
-control.assert(lesson.checks.length == 3 && lesson.checks[0].step == leaPowerMeter.CheckStep.Savings && near(lesson.checks[0].key, 345.6),
+control.assert(lesson.checks.length == 3 && lesson.checks[0].step == leaPowerMeter.CheckStep.Savings && nearLesson(lesson.checks[0].key, 345.6),
     "assertion failed")
-control.assert(lesson.checks[1].step == leaPowerMeter.CheckStep.Savings && near(lesson.checks[1].key, 1228) && lesson.checks[2].step == leaPowerMeter.CheckStep.Projection && near(lesson.checks[2].key, 10800),
+control.assert(lesson.checks[1].step == leaPowerMeter.CheckStep.Savings && nearLesson(lesson.checks[1].key, 1228) && lesson.checks[2].step == leaPowerMeter.CheckStep.Projection && nearLesson(lesson.checks[2].key, 10800),
     "5 years save 1228 dollars and 10800 kWh")
 control.assert(leaPowerMeter.answersAreRight(), "the three savings steps are graded, and all are right")
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.WholeSchool, 300)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.KwhSavedAYear, 60)
 checkWith("A", 3)
-control.assert(near(lesson.checks[1].key, 1000) && near(lesson.checks[2].key, 9000),
+control.assert(nearLesson(lesson.checks[1].key, 1000) && nearLesson(lesson.checks[2].key, 9000),
     "each total is graded on the student's own yearly answer")
 
 // ---- Log ----
@@ -292,7 +292,7 @@ let live = leaPowerMeter.liveScreen()
 control.assert(live != null && live.view == leaPowerMeter.LiveView.Readings && live.showing && live.energyWh == 0,
     "the live screen starts on the readings")
 basic.pause(60500)
-control.assert(live.minute == 1 && near(live.energyWh, 0.1) && rowIs(leaPowerMeter.lastShown()[0], "Live meter", "1:00") && rowIs(leaPowerMeter.lastShown()[1], "Power", "6.00 W")
+control.assert(live.minute == 1 && nearLesson(live.energyWh, 0.1) && rowIs(leaPowerMeter.lastShown()[0], "Live meter", "1:00") && rowIs(leaPowerMeter.lastShown()[1], "Power", "6.00 W")
     && rowIs(leaPowerMeter.lastShown()[4], "Energy", " Wh") && leaPowerMeter.lastShown()[4].indexOf(" 0.10") > 0
     && rowIs(leaPowerMeter.lastShown()[5], "Cost", "$0.000015") && leaPowerMeter.lastShown()[7] == "A: energy graph"
     && live.history.length > 30 && live.history[0] == 0,
@@ -314,7 +314,7 @@ lesson.keyTotal = 0
 lesson.wattSum = 0
 control.assert(leaPowerMeter.meter() != null, "a log lesson always has its meter")
 leaPowerMeter.logRow(1)
-control.assert(lesson.rowsLogged == 1 && near(lesson.keyTotal, 0.1) && near(lesson.wattSum, 6),
+control.assert(lesson.rowsLogged == 1 && nearLesson(lesson.keyTotal, 0.1) && nearLesson(lesson.wattSum, 6),
     "6 W for a minute is 0.1 Wh")
 serial.writeLine("@sim meter off")
 leaPowerMeter.logRow(2)
@@ -331,7 +331,7 @@ lesson.results[leaPowerMeter.LessonResult.Total] = 0.5
 leaPowerMeter.saveHalfwayTotal()
 control.assert(lesson.halfwayTotal == 0.1, "a paused lesson keeps its halfway total")
 leaPowerMeter.logRow(3)
-control.assert(lesson.rowsLogged == 1 && near(lesson.wattSum, 6), "a paused lesson logs no row while the meter answers")
+control.assert(lesson.rowsLogged == 1 && nearLesson(lesson.wattSum, 6), "a paused lesson logs no row while the meter answers")
 serial.writeLine("@sim meter off")
 leaPowerMeter.logRow(3)
 control.assert(lesson.rowsLogged == 1, "a paused lesson asks for no reading and logs no row")
@@ -345,14 +345,14 @@ leaPowerMeter.checkMyAnswers()
 control.assert(lesson.timesChecked == 0 && lesson.status == leaPowerMeter.LessonStatus.Ready && leaPowerMeter.lastShown()[0] == "Log 2 minutes first" && !lesson.canProject,
     "one logged minute is too early")
 leaPowerMeter.logRow(2)
-control.assert(lesson.canProject && near(lesson.whAnHourKey, 6), "two minutes at 6 W give 6 Wh an hour")
+control.assert(lesson.canProject && nearLesson(lesson.whAnHourKey, 6), "two minutes at 6 W give 6 Wh an hour")
 
 // Counter predicts the Wh in an hour, then in a day of use.
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.WhAnHour, 6)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.WhADay, 48)
 let energyAtCheck = live.energyWh
 checkWith("A", 2)
-control.assert(lesson.checks.length == 2 && lesson.checks[0].step == leaPowerMeter.CheckStep.Projection && near(lesson.checks[0].key, 6) && near(lesson.checks[1].key, 48)
+control.assert(lesson.checks.length == 2 && lesson.checks[0].step == leaPowerMeter.CheckStep.Projection && nearLesson(lesson.checks[0].key, 6) && nearLesson(lesson.checks[1].key, 48)
     && lesson.checks[0].status == leaPowerMeter.CheckStatus.Right && lesson.checks[1].status == leaPowerMeter.CheckStatus.Right,
     "6 Wh an hour and 48 Wh in 8 hours")
 control.assert(lesson.rowsLogged == 2 && lesson.status == leaPowerMeter.LessonStatus.Checked && lesson.price == 0.15 && lesson.planCost == 0,
@@ -413,8 +413,8 @@ resumeLesson()
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.KwhAYear, 17.52)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.YearlyCost, 2.628)
 checkWith("A", 2)
-control.assert(lesson.checks.length == 2 && lesson.checks[0].step == leaPowerMeter.CheckStep.Projection && near(lesson.checks[0].key, 17.52)
-    && lesson.checks[1].step == leaPowerMeter.CheckStep.Cost && near(lesson.checks[1].key, 2.628) && leaPowerMeter.answersAreRight(),
+control.assert(lesson.checks.length == 2 && lesson.checks[0].step == leaPowerMeter.CheckStep.Projection && nearLesson(lesson.checks[0].key, 17.52)
+    && lesson.checks[1].step == leaPowerMeter.CheckStep.Cost && nearLesson(lesson.checks[1].key, 2.628) && leaPowerMeter.answersAreRight(),
     "17.52 kWh and $2.628 a year at 8 hours a day")
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.KwhAYear, 18)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.YearlyCost, 2.7)
@@ -440,7 +440,7 @@ resumeLesson()
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.MinuteOf1Wh, 10)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.DaysTo1Kwh, 20.833)
 checkWith("A", 2)
-control.assert(lesson.checks.length == 2 && near(lesson.checks[0].key, 10) && Math.abs(lesson.checks[1].key - 20.8333) < 0.01 && leaPowerMeter.answersAreRight(),
+control.assert(lesson.checks.length == 2 && nearLesson(lesson.checks[0].key, 10) && Math.abs(lesson.checks[1].key - 20.8333) < 0.01 && leaPowerMeter.answersAreRight(),
     "1 Wh at minute 10 and 1 kWh in about 20.8 days")
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.MinuteOf1Wh, 12)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.DaysTo1Kwh, 25)

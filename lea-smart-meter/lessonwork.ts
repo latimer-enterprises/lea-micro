@@ -57,7 +57,7 @@ namespace leaPowerMeter {
 
     // ---- Work out ----
 
-    /** Store a result, such as the energy or the cost, so other blocks can use it. */
+    /** Store a result, such as the energy or the cost, so that other blocks can use it. */
     //% blockId=lea_set_result block="set $result to $value"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Work out" weight=100
@@ -66,7 +66,7 @@ namespace leaPowerMeter {
         if (lesson) lesson.results[result] = value;
     }
 
-    /** Add an amount to a stored result; a result not set yet starts at 0. */
+    /** Add an amount to a stored result. A result that your code hasn't set starts at 0. */
     //% blockId=lea_change_result block="change $result by $value"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Work out" weight=99
@@ -77,7 +77,7 @@ namespace leaPowerMeter {
         lesson.results[result] = (isNaN(now) ? 0 : now) + value;
     }
 
-    /** A stored result, or 0 before your code sets it. */
+    /** Get a stored result, or 0 if your code hasn't set it. */
     //% blockId=lea_result block="$result"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Work out" weight=98
@@ -87,7 +87,7 @@ namespace leaPowerMeter {
         return lesson.results[result];
     }
 
-    /** Mark the rate as steady. Use it before your code checks each step between readings. */
+    /** Mark the rate as steady. Use this block before your code checks the steps between readings. */
     //% blockId=lea_mark_steady block="mark steady"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Work out" weight=90
@@ -96,7 +96,7 @@ namespace leaPowerMeter {
         if (lesson) lesson.steady = true;
     }
 
-    /** Mark the rate as not steady, when one step between readings differs from the rate. */
+    /** Mark the rate as not steady. Use this block when the step between two readings differs from the rate. */
     //% blockId=lea_mark_not_steady block="mark not steady"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Work out" weight=89
@@ -105,7 +105,7 @@ namespace leaPowerMeter {
         if (lesson) lesson.steady = false;
     }
 
-    /** True until your code marks the rate as not steady. */
+    /** Check whether the rate is steady. The answer is true until your code marks the rate as not steady. */
     //% blockId=lea_rate_is_steady block="rate is steady"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Work out" weight=88
@@ -178,7 +178,7 @@ namespace leaPowerMeter {
         return "hours";
     }
 
-    /** Show a number with a unit, such as a reading in volts. */
+    /** Show a number with its unit, such as 5 V. */
     //% blockId=lea_show_value block="show $value in $unit"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Show" weight=99
@@ -188,7 +188,7 @@ namespace leaPowerMeter {
         show([text], text);
     }
 
-    /** Show a payback year with the money and the kWh saved so far, then B for the next year or that it is the last. */
+    /** Show the money and the energy saved by the end of a year. The screen also shows whether another year follows. */
     //% blockId=lea_show_year block="show year $year"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% year.defl=1
@@ -203,7 +203,7 @@ namespace leaPowerMeter {
             year >= lesson.years ? "Last year" : "B: next year"], "Y" + year);
     }
 
-    /** Show every savings number with a label: the energy a day and a year, the savings a year for one device and the school, and the plan cost. */
+    /** Show the savings results and the plan's cost on one screen. The results are the energy saved a day and a year, and the money saved a year. */
     //% blockId=lea_show_savings_breakdown block="show savings breakdown"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Show" weight=96
@@ -219,7 +219,7 @@ namespace leaPowerMeter {
             labeledRow("Plan cost", moneyText(lesson, lesson.planCost))], "SAVINGS");
     }
 
-    /** Show a short message, such as UNDER 1 CENT. It works in any program, with or without a setup block. */
+    /** Show a short message, such as UNDER 1 CENT. You can use this block without a setup block. */
     //% blockId=lea_show_message block="show text $text"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% text.defl="UNDER 1 CENT"
@@ -231,7 +231,7 @@ namespace leaPowerMeter {
 
     // ---- Log ----
 
-    /** Wait one minute, the time between rows of the log. The live meter keeps reading while it waits. */
+    /** Wait one minute before you log the next row. The live meter keeps taking readings while the program waits. */
     //% blockId=lea_wait_minute block="wait 1 minute"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Log" weight=100
@@ -239,7 +239,7 @@ namespace leaPowerMeter {
         basic.pause(minuteTick());
     }
 
-    /** Write one row to the data log: the minute, then the meter's power, voltage and current. When no meter answers, this block skips the row. */
+    /** Add a row to the data log with the minute, power, voltage and current. If the meter doesn't respond, this block skips the row. It needs a micro:bit V2. */
     //% blockId=lea_log_row block="log row for minute $minute"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% minute.defl=1
@@ -261,7 +261,7 @@ namespace leaPowerMeter {
             datalogger.createCV("Current (mA)", leaBase.roundTo(m.currentMa, 1)));
     }
 
-    /** Save the total so far. Hidden, so older Modeler logs still load. */
+    /** Save the total so far. Older Modeler programs use this block. */
     //% blockId=lea_save_halfway block="save halfway total"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% blockHidden=true
@@ -384,7 +384,7 @@ namespace leaPowerMeter {
         }
     }
 
-    /** Check each stored result. Each result stays on the screen until you press A, with a clue for any that is off; then it asks how sure you are. */
+    /** Check your results one at a time, and press A to go on. If a result is off, the screen shows a clue. Then choose how sure you are. */
     //% blockId=lea_check_answers block="check my answers"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Check" weight=100
@@ -405,7 +405,7 @@ namespace leaPowerMeter {
         lesson.status = LessonStatus.Checked;
     }
 
-    /** True when the last check my answers found every result right. */
+    /** Check whether every result was right the last time "check my answers" ran. */
     //% blockId=lea_answers_right block="answers are right"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Check" weight=99

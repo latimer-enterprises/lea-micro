@@ -5,18 +5,18 @@
 
 ## Pay back the plan @showdialog
 
-In this tutorial, you'll work out what a savings plan saves, then step through its payback one year at a time. The setup blocks already set these numbers:
+In this tutorial, you'll calculate how much money your plan saves. Then you'll calculate how much money the school has saved after each year. The setup blocks already set these numbers:
 
 - Your area's price for 1 kWh, or kilowatt-hour.
-- The plan's cost.
+- Your plan's cost.
 - The number of payback years.
-- The number of devices in the plan.
+- The number of devices in your plan.
 - The watts each device saves.
 - The hours a day each device runs.
 
-## Find the Wh saved a day
+## Calculate the Wh saved a day
 
-Under the setup blocks, add ``||leaPowerMeter:set Wh saved a day to||``. The Wh, or watt-hours, saved a day is the energy one device saves each day. Build its value from these blocks:
+Under the setup blocks, add ``||leaPowerMeter:set Wh saved a day to||``. This block stores the energy, in Wh, or watt-hours, that one device saves each day. Build its value from these blocks:
 
 - ``||leaPowerMeter:watts saved||``.
 - A multiply block.
@@ -35,7 +35,7 @@ leaPowerMeter.setResult(leaPowerMeter.LessonResult.WhSavedADay, 0 * 0)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.WhSavedADay, leaPowerMeter.hoursADay())
 ```
 
-## Find the kWh saved a year
+## Calculate the kWh saved a year
 
 Add ``||leaPowerMeter:set kWh saved a year to||``. Build its value from these blocks:
 
@@ -59,7 +59,7 @@ leaPowerMeter.setResult(leaPowerMeter.LessonResult.KwhSavedAYear, leaPowerMeter.
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.KwhSavedAYear, 0 / 0)
 ```
 
-## Find the device savings a year
+## Calculate the device savings a year
 
 Add ``||leaPowerMeter:set device savings a year to||``. Build its value from these blocks:
 
@@ -82,7 +82,7 @@ leaPowerMeter.setResult(leaPowerMeter.LessonResult.YearlySavings, 0 * 0)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.YearlySavings, leaPowerMeter.setting(leaPowerMeter.LessonSetting.Years))
 ```
 
-## Find the school savings a year
+## Calculate the school savings a year
 
 Add ``||leaPowerMeter:set school savings a year to||``. Build its value from these blocks:
 
@@ -108,7 +108,7 @@ leaPowerMeter.setResult(leaPowerMeter.LessonResult.WholeSchool, leaPowerMeter.de
 
 ## Start the payback
 
-The school pays for the plan before the plan saves anything, so the money saved so far starts below 0. Add ``||leaPowerMeter:set saved so far to||``, and build its value from these blocks:
+The school pays for your plan first, so the money saved so far starts below 0. Add ``||leaPowerMeter:set saved so far to||``, and build its value from these blocks:
 
 - The number **0**.
 - A subtract block.
@@ -152,13 +152,13 @@ leaPowerMeter.setResult(leaPowerMeter.LessonResult.SavedSoFar, 0)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.KwhSavedSoFar, 0)
 ```
 
-## Step through the years
+## Show each year
 
 Add ``||input:on button B pressed||``. Your code adds one year each time you press **B**, until it reaches the last payback year.
 
 - Add an ``||logic:if||`` block that checks whether ``||leaPowerMeter:year shown||`` is less than ``||leaPowerMeter:setting years||``.
 - Inside the ``||logic:if||`` block, change ``||leaPowerMeter:saved so far||`` by one year of school savings.
-- Change ``||leaPowerMeter:kWh saved so far||`` by one year of kWh saved across every device.
+- Change ``||leaPowerMeter:kWh saved so far||`` by the kWh that all the devices save in one year.
 - Run ``||leaPowerMeter:show year||`` with one more than ``||leaPowerMeter:year shown||``.
 - Show a check mark once ``||leaPowerMeter:saved so far||`` reaches 0.
 
@@ -242,7 +242,7 @@ Download your code to the micro:bit. Press **A** to see the breakdown, **B** onc
 - A **Clue** screen shows what to fix.
 
 ```package
-lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.3.0
+lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.4.0
 ```
 
 ```template
