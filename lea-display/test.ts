@@ -101,3 +101,4 @@ leaDisplay.plotPoint(unitPlot, unitIndex, 12);
 leaDisplay.clearSeries(unitPlot, unitIndex);
 control.assert(unitPlot.seriesAt(unitIndex).points().length == 0,
     "a cleared plot has no points");
+serial.writeLine("lea-display test passed")

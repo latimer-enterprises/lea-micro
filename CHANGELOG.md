@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.4.0
+
+This release adds `lea-micro`, one package that installs all three extensions and the eight tutorials. It also makes the instructions clearer. The blocks themselves stay the same.
+
+### Extensions
+
+- The new **lea-micro** package installs everything in one step.
+- Each README gives an example program and explains how to run the test.
+- The **LEA Display** and **LEA Smart Meter** READMEs name the boards that work with their blocks.
+- **LEA Base**, **LEA Display** and **LEA Smart Meter** have clearer hover text on their blocks.
+- **LEA Display** now has a description in MakeCode.
+- **LEA Smart Meter** now says that it needs a micro:bit V2. The hover text on its three data log blocks says so too.
+- The main test for each package prints a line when it passes.
+
+### Tutorials
+
+The eight tutorials keep their links and their code. Each tutorial now uses the v0.4.0 extensions, and its steps have clearer wording. Three tutorials have new titles:
+
+- "Find the cost on the Counter path" is now "Calculate the cost on the Counter path."
+- "Price your device on the Converter path" is now "Calculate your device's cost on the Converter path."
+- "Find the start energy on the Modeler path" is now "Calculate the start energy on the Modeler path."
+
 ## v0.3.0
 
 This first public release brings the Latimer Energy Academy extensions and eight tutorials to teachers and students. The three extensions run on micro:bit V2 and work alone or together.

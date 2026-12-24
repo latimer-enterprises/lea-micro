@@ -79,7 +79,7 @@ namespace leaPowerMeter {
         tickHandler = null;
     }
 
-    /** Code your energy math here: it runs each minute with the minute number and the latest watts. */
+    /** Put your energy math in this block. Your code runs once a minute and gets the minute number and the latest power in watts. */
     //% blockId=lea_power_on_minute blockHidden=true
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="every minute of the log $minute $watts"
@@ -89,7 +89,7 @@ namespace leaPowerMeter {
         tickHandler = handler;
     }
 
-    /** Start the meter and log it every 10 seconds for ten minutes, then run your path's Meter Check. */
+    /** Start the meter and log a reading every 10 seconds for ten minutes. Then the Meter Check for your path starts. */
     //% blockId=lea_power_start_log blockHidden=true
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="start 10 minute log for $path on $device"

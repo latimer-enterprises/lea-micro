@@ -8,7 +8,7 @@ namespace leaBase {
     let timerHandlers: (() => void)[] = [];
     let timerPolling = false;
 
-    /** Start the stopwatch; starting it again while it runs changes nothing. */
+    /** Start the stopwatch. If the stopwatch is already running, nothing changes. */
     //% blockId=lea_base_start_stopwatch
     //% help=github:lea-base/docs/reference/lea-base
     //% block="start stopwatch"
@@ -18,7 +18,7 @@ namespace leaBase {
         stopwatch.start();
     }
 
-    /** Stop the stopwatch and hold the seconds it counted. */
+    /** Stop the stopwatch and keep the seconds it counted. */
     //% blockId=lea_base_stop_stopwatch
     //% help=github:lea-base/docs/reference/lea-base
     //% block="stop stopwatch"
@@ -28,7 +28,7 @@ namespace leaBase {
         stopwatch.stop();
     }
 
-    /** The seconds the stopwatch counts, or holds when it is stopped. */
+    /** Get the seconds on the stopwatch, whether it is running or stopped. */
     //% blockId=lea_base_stopwatch_seconds
     //% help=github:lea-base/docs/reference/lea-base
     //% block="stopwatch reads (s)"
@@ -38,7 +38,7 @@ namespace leaBase {
         return roundTo(stopwatch.elapsedMs() / 1000, 2);
     }
 
-    /** Return the stopwatch to zero. */
+    /** Stop the stopwatch and set it back to zero. */
     //% blockId=lea_base_reset_stopwatch
     //% help=github:lea-base/docs/reference/lea-base
     //% block="reset stopwatch"
@@ -48,7 +48,7 @@ namespace leaBase {
         stopwatch.reset();
     }
 
-    /** Count down from a number of seconds. */
+    /** Start a countdown from this many seconds. A new countdown replaces the old one. */
     //% blockId=lea_base_start_timer
     //% help=github:lea-base/docs/reference/lea-base
     //% block="start timer for $seconds seconds"
@@ -59,7 +59,7 @@ namespace leaBase {
         timer.start(seconds);
     }
 
-    /** Stop the timer without firing its handler. */
+    /** Stop the timer and remove the code in every "on timer ends" block. That code won't run, even if you start the timer again. */
     //% blockId=lea_base_cancel_timer
     //% help=github:lea-base/docs/reference/lea-base
     //% block="cancel timer"
@@ -70,7 +70,7 @@ namespace leaBase {
         timerHandlers = [];
     }
 
-    /** Run a handler when the timer reaches zero. */
+    /** Run the code inside this block when the timer reaches zero. */
     //% blockId=lea_base_on_timer_ends
     //% help=github:lea-base/docs/reference/lea-base
     //% block="on timer ends"
@@ -91,7 +91,7 @@ namespace leaBase {
         });
     }
 
-    /** Whether the timer still counts down. */
+    /** Check whether the timer is still counting down. */
     //% blockId=lea_base_timer_running
     //% help=github:lea-base/docs/reference/lea-base
     //% block="timer is running"
@@ -101,7 +101,7 @@ namespace leaBase {
         return timer.isRunning();
     }
 
-    /** The whole seconds the timer has left. */
+    /** Get the whole seconds left on the timer, or 0 when the timer isn't running. */
     //% blockId=lea_base_timer_seconds_left
     //% help=github:lea-base/docs/reference/lea-base
     //% block="timer has (s) left"
@@ -111,7 +111,7 @@ namespace leaBase {
         return timer.secondsLeft();
     }
 
-    /** Round a number to the digits a screen has room to print. */
+    /** Round a number to this many decimal places. */
     //% blockId=lea_base_round
     //% help=github:lea-base/docs/reference/lea-base
     //% block="round $value to $places decimals"
@@ -122,7 +122,7 @@ namespace leaBase {
         return roundTo(value, places);
     }
 
-    /** Print a value with its unit, such as 24.5 W. */
+    /** Turn a value and its unit into text, such as 24.5 W. */
     //% blockId=lea_base_format_reading
     //% help=github:lea-base/docs/reference/lea-base
     //% block="reading $value as $unit"
@@ -132,7 +132,7 @@ namespace leaBase {
         return formatReading(value, unit);
     }
 
-    /** A measured log with a fixed number of rows. */
+    /** Make a log that holds up to this many rows. */
     //% blockId=lea_base_create_log
     //% help=github:lea-base/docs/reference/lea-base
     //% block="new log for $rows rows"
@@ -143,7 +143,7 @@ namespace leaBase {
         return new LeaLogTable(rows);
     }
 
-    /** Write one measured row, and report false when the log is full. */
+    /** Add one row to the log with the time and these values. When the log is full, this block adds nothing and gives false. */
     //% blockId=lea_base_log_row
     //% help=github:lea-base/docs/reference/lea-base
     //% block="log $table temperature $f F power $w W energy $wh Wh cost $cost"
@@ -157,7 +157,7 @@ namespace leaBase {
             energyKwh, cost, currency));
     }
 
-    /** How many rows a log holds now. */
+    /** Get the number of rows in the log. */
     //% blockId=lea_base_log_rows
     //% help=github:lea-base/docs/reference/lea-base
     //% block="number of rows in log $table"
@@ -167,7 +167,7 @@ namespace leaBase {
         return table.rowCount();
     }
 
-    /** Whether a log has reached its limit. */
+    /** Check whether the log has reached its row limit. */
     //% blockId=lea_base_log_full
     //% help=github:lea-base/docs/reference/lea-base
     //% block="log $table is full"
@@ -177,7 +177,7 @@ namespace leaBase {
         return table.isFull();
     }
 
-    /** The whole log as CSV under its heading line. */
+    /** Get the whole log as CSV, which is text that a spreadsheet can open. The first line names the columns. */
     //% blockId=lea_base_log_csv
     //% help=github:lea-base/docs/reference/lea-base
     //% block="log $table as CSV"
@@ -187,7 +187,7 @@ namespace leaBase {
         return table.toCsv();
     }
 
-    /** Empty a log, so the next program starts clean. */
+    /** Delete every row in the log. */
     //% blockId=lea_base_clear_log
     //% help=github:lea-base/docs/reference/lea-base
     //% block="clear log $table"

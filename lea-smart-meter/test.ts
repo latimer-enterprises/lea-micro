@@ -165,3 +165,4 @@ control.assert(leaSmartMeter.energyUnitOf(leaSmartMeter.createMeter(sampleBulbs,
 control.assert(led.point(4, 4), "the matrix draws the measured chart");
 leaSmartMeter.resetBasicMeter();
 control.assert(!led.point(4, 4), "the reset empties the matrix chart");
+serial.writeLine("lea-smart-meter test passed")

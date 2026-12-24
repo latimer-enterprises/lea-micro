@@ -94,7 +94,7 @@ namespace leaPowerMeter {
         live = null;
     }
 
-    /** Show the meter's next screen: the live readings, then the energy graph, then the cost graph. After a result or a check, it brings the readings back. */
+    /** Show the next live screen: the readings, the energy graph or the cost graph. After a result or a check, this block shows the readings again. */
     //% blockId=lea_show_next_screen block="show next meter screen"
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% group="Show" weight=96

@@ -86,7 +86,7 @@ namespace leaPowerMeter {
         return pressed;
     }
 
-    /** Run code when a button is pressed, unless a Power Meter helper is waiting for it. */
+    /** Run the code inside this block when you press a button. The code doesn't run while another block waits for a press. */
     //% blockId=lea_power_on_button blockHidden=true
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="on button $button pressed"
@@ -96,7 +96,7 @@ namespace leaPowerMeter {
         handlers[button] = handler;
     }
 
-    /** Type a number with the buttons: A turns the wheel, B keeps a digit, A+B finishes. */
+    /** Type a number with the buttons. Press A to change the digit, B to keep the digit and A+B to finish. */
     //% blockId=lea_power_enter_number blockHidden=true
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="enter a number $prompt"
@@ -164,7 +164,7 @@ namespace leaPowerMeter {
         return lastConfidenceButton;
     }
 
-    /** Ask how sure the student is: A sure, B think so, A+B guessing. */
+    /** Ask how sure the student is. Press A for sure, B for think so or A+B for guessing. */
     //% blockId=lea_power_ask_confidence blockHidden=true
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="ask confidence"

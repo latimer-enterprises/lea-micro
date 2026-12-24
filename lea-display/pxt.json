@@ -1,10 +1,11 @@
 {
     "name": "lea-display",
-    "version": "0.3.0",
+    "version": "0.4.0",
+    "description": "MakeCode extension for micro:bit that drives OLED and LCD panels with widgets, plots and pages.",
     "license": "MIT",
     "dependencies": {
         "core": "*",
-        "lea-base": "github:latimer-enterprises/lea-micro/lea-base#v0.3.0"
+        "lea-base": "github:latimer-enterprises/lea-micro/lea-base#v0.4.0"
     },
     "files": [
         "panel.ts",

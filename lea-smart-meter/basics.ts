@@ -23,7 +23,7 @@ namespace leaSmartMeter {
     const readingsPlot = 2;
     const temperaturePlot = 3;
 
-    /** Set up the meter, choosing the surface and the unit the energy prints in. */
+    /** Enter the number of bulbs, the watts of each bulb and the price per kilowatt-hour (kWh). Then choose a display and a unit for the energy. */
     //% blockId=lea_meter_set_up
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="set up meter: $unitCount bulbs of $unitPowerW W at $tariffPerKwh/kWh on $surface $energyUnit"
@@ -85,7 +85,7 @@ namespace leaSmartMeter {
         showText("Smart Meter");
     }
 
-    /** Show a title or message above the panel pages, or scroll it on the matrix. */
+    /** Scroll a message across the LED matrix, or show the message on the OLED. */
     //% blockId=lea_meter_show_text
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="show text $text"
@@ -103,7 +103,7 @@ namespace leaSmartMeter {
         }
     }
 
-    /** Choose the currency the cost prints in, such as $ for US dollars or R for South Africa. */
+    /** Choose the currency for the cost, such as $ for US dollars or R for South African rand. */
     //% blockId=lea_meter_set_currency_basics
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="price cost in $currency"
@@ -115,7 +115,7 @@ namespace leaSmartMeter {
         refreshBasicsPanel();
     }
 
-    /** Read the light sensor and the thermometer, then show and log the reading. */
+    /** Measure the light and the temperature, then update the display. This block saves a data log row every 5 seconds at most. It needs a micro:bit V2. */
     //% blockId=lea_meter_measure_lights
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="measure lights"
@@ -130,7 +130,7 @@ namespace leaSmartMeter {
         refreshBasicsPanel();
     }
 
-    /** Show the energy: the matrix scrolls it, and a panel opens its own page. */
+    /** Scroll the energy across the LED matrix, or open the energy page on the OLED. */
     //% blockId=lea_meter_show_energy_basics
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="show energy"
@@ -146,7 +146,7 @@ namespace leaSmartMeter {
         }
     }
 
-    /** Show the energy and cost: the matrix scrolls both, and a panel opens the combined page. */
+    /** Scroll the energy and the cost across the LED matrix, or open the page that shows both on the OLED. */
     //% blockId=lea_meter_show_energy_and_cost
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="show energy and cost"
@@ -163,7 +163,7 @@ namespace leaSmartMeter {
         }
     }
 
-    /** Show the cost: the matrix scrolls it, and a panel opens its own page. */
+    /** Scroll the cost across the LED matrix, or open the cost page on the OLED. */
     //% blockId=lea_meter_show_cost_basics
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="show cost"
@@ -190,7 +190,7 @@ namespace leaSmartMeter {
         leaDisplay.refresh(basicsPanel);
     }
 
-    /** Show the temperature on the chosen scale: the matrix scrolls it, and a panel turns to its page. */
+    /** Scroll the temperature across the LED matrix, or open the temperature page on the OLED. Choose C for Celsius or F for Fahrenheit. */
     //% blockId=lea_meter_show_temperature_page
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="show temperature in $unit"
@@ -208,7 +208,7 @@ namespace leaSmartMeter {
         }
     }
 
-    /** Put the meter back on its power bar, on the matrix or the panel. */
+    /** Clear the chart on the LED matrix so that new readings fill it, or open the energy page on the OLED. */
     //% blockId=lea_meter_show_graph_basics
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="show power bar"
@@ -224,7 +224,7 @@ namespace leaSmartMeter {
         }
     }
 
-    /** Clear the totals, empty the chart and start the meter again. */
+    /** Set the energy and the cost back to zero, and clear the charts. */
     //% blockId=lea_meter_reset_basics
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="reset meter"

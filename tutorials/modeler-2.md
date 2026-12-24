@@ -1,18 +1,18 @@
-# Find the start energy on the Modeler path
+# Calculate the start energy on the Modeler path
 
 ### @diffs true
 ### @explicitHints true
 
-## Find the start energy @showdialog
+## Calculate the start energy @showdialog
 
-In this tutorial, you'll work back to the energy at hour 0. Your code for **A** finds the rate, the Wh, or watt-hours, the device adds each hour, and your code for **B** checks that the rate stays steady. Now you'll add blocks to **B** that find the start energy, then press **A+B** to check your answers.
+In this tutorial, you'll calculate the start energy, which is the meter reading at hour 0. Your code for **A** already calculates the rate, which is the Wh, or watt-hours, your device uses each hour. Your code for **B** already checks that the rate stays steady. Now you'll add blocks to **B** to calculate the start energy. Then you'll press **A+B** to check your answers.
 
 ## Set the start energy
 
 At the bottom of ``||input:on button B pressed||``, add ``||leaPowerMeter:set start energy to||``. Build its value from these blocks:
 
 - ``||leaPowerMeter:reading 1||``, the meter reading after the first hour.
-- A subtract block and ``||leaPowerMeter:rate||``, the Wh one hour adds.
+- A subtract block and ``||leaPowerMeter:rate||``, the Wh your device uses each hour.
 
 ```blocks
 input.onButtonPressed(Button.A, function () {
@@ -101,7 +101,7 @@ Download your code to the micro:bit. Press **A**, then **B**, then **A+B**.
 - A **Clue** screen shows what to fix. Change your blocks, download your code again, and check again.
 
 ```package
-lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.3.0
+lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.4.0
 ```
 
 ```template
