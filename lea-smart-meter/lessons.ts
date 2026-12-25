@@ -255,7 +255,7 @@ namespace leaPowerMeter {
         lesson.myDeviceWh = wattHours;
         lesson.price = price;
         lesson.currency = currency;
-        showLessonStart(["Converter", "My device: " + wattHours + " Wh", "Price per kWh: " + leaBase.currencySymbol(currency) + price]);
+        showLessonStart(["Converter", "My device: " + wattHours + " Wh", "Price/kWh: " + leaBase.currencySymbol(currency) + price]);
     }
 
     /** Set up the Modeler lesson. Enter the device's power in watts and the number of hourly meter readings. */
@@ -276,7 +276,7 @@ namespace leaPowerMeter {
     //% blockId=lea_setup_log
     //% help=github:lea-smart-meter/docs/reference/lea-smart-meter
     //% block="set up log: $path path, $device, on $hours hours a day, price $price $currency per kWh"
-    //% hours.defl=8 price.defl=0.15
+    //% hours.defl=8 price.defl=0.1505
     //% inlineInputMode=inline
     //% group="Set up" weight=97
     export function setUpLog(path: CodePath, device: Device, price: number, currency: leaBase.LeaCurrency, hours: number = 8): void {
@@ -286,7 +286,7 @@ namespace leaPowerMeter {
         lesson.hoursOn = hours;
         startMeter(device);
         datalogger.setColumnTitles("Minute", "Power (W)", "Volts (V)", "Current (mA)");
-        showLessonStart(["Log", pathName(path) + " path", device == Device.Fridge12V ? "12 V fridge" : "USB device (5 V)", hours + " hours a day", "Price per kWh: " + leaBase.currencySymbol(currency) + price]);
+        showLessonStart(["Log", pathName(path) + " path", device == Device.Fridge12V ? "12 V fridge" : "USB device (5 V)", hours + " hours a day", "Price/kWh: " + leaBase.currencySymbol(currency) + price]);
         startLiveScreen(path, price, currency);
         if (hours < LOG_HOURS_LOWEST || hours > LOG_HOURS_HIGHEST) {
             stopLiveScreen();
@@ -307,7 +307,7 @@ namespace leaPowerMeter {
         lesson.currency = currency;
         lesson.planCost = planCost;
         lesson.years = years;
-        showLessonStart(["Savings", "Price per kWh: " + leaBase.currencySymbol(currency) + price, "Plan costs " + leaBase.currencySymbol(currency) + planCost, "Over " + years + " years"]);
+        showLessonStart(["Savings", "Price/kWh: " + leaBase.currencySymbol(currency) + price, "Plan costs " + leaBase.currencySymbol(currency) + planCost, "Over " + years + " years"]);
         if (price > PRICE_LOOKS_LIKE_CENTS) show(["Check the price:", "type 0.16 dollars,", "not 16 cents."], "PRICE?");
         else if (years < SAVINGS_YEARS_LOWEST || years > SAVINGS_YEARS_HIGHEST) show(["Check the years:", "type a number", "from 1 to 30."], "YEARS?");
     }

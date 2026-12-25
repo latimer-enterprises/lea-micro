@@ -86,9 +86,9 @@ basic.forever(function () {
 ## Test
 
 1. Open [MakeCode for micro:bit](https://makecode.microbit.org), choose **New Project**, then choose **Create**.
-2. Choose **Extensions**, paste `github:latimer-enterprises/lea-micro/lea-display#v0.4.0` into the search box, and select the `lea-micro-lea-display` card.
+2. Choose **Extensions**, paste `github:latimer-enterprises/lea-micro/lea-display#v0.4.1` into the search box, and select the `lea-micro-lea-display` card.
 3. Switch from **Blocks** to **JavaScript**.
-4. Select all the code in the editor and replace it with the contents of [test.ts](https://github.com/latimer-enterprises/lea-micro/blob/v0.4.0/lea-display/test.ts).
+4. Select all the code in the editor and replace it with the contents of [test.ts](https://github.com/latimer-enterprises/lea-micro/blob/v0.4.1/lea-display/test.ts).
 5. Wait for the simulator to start. If it doesn't start, press the **Start simulator** button (the play triangle).
 6. Choose **Show data** below the simulator. The data pane opens with the serial console, which shows the text that the program prints.
 7. Look for `lea-display test passed` in the console. The test passes when this line appears and no error shows.

@@ -1,13 +1,13 @@
 {
     "name": "lea-micro",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "description": "Latimer Energy Academy blocks for micro:bit V2: timing, display readings, light energy estimates and power measurement with an INA238 board.",
     "license": "MIT",
     "dependencies": {
         "core": "*",
-        "lea-base": "github:latimer-enterprises/lea-micro/lea-base#v0.4.0",
-        "lea-display": "github:latimer-enterprises/lea-micro/lea-display#v0.4.0",
-        "lea-smart-meter": "github:latimer-enterprises/lea-micro/lea-smart-meter#v0.4.0"
+        "lea-base": "github:latimer-enterprises/lea-micro/lea-base#v0.4.1",
+        "lea-display": "github:latimer-enterprises/lea-micro/lea-display#v0.4.1",
+        "lea-smart-meter": "github:latimer-enterprises/lea-micro/lea-smart-meter#v0.4.1"
     },
     "files": [
         "README.md",

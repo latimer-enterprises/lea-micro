@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.4.1
+
+This release updates the Lesson 3 setup price and setup screen wording in **LEA Smart Meter** and its three Lesson 3 tutorials. The blocks and saved projects keep working.
+
+### Extensions
+
+- The Lesson 3 setup block now starts at 0.1505 dollars per kWh.
+- Each of the three setup screens shows `Price/kWh` so the price fits the 21-character OLED screen.
+
+### Tutorials
+
+- The three Lesson 3 tutorials now use 0.1505 dollars per kWh.
+- The three Lesson 3 tutorials no longer have the "Your partner's logger" section.
+- The v0.4.0 install links and test links still work, and the v0.4.1 links are in the READMEs.
+
 ## v0.4.0
 
 This release adds `lea-micro`, one package that installs all three extensions and the eight tutorials. It also makes the instructions clearer. The blocks themselves stay the same.

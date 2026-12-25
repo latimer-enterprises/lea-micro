@@ -1,6 +1,6 @@
 {
   "name": "lea-smart-meter",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "license": "MIT",
   "description": "MakeCode extension that needs a micro:bit V2: light blocks estimate energy and cost, and LEA Power Meter blocks measure volts, current and power with an INA238 board.",
   "dependencies": {
