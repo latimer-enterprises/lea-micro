@@ -137,6 +137,8 @@ lesson = leaPowerMeter.currentLesson()
 control.assert(lesson.kind == leaPowerMeter.LessonKind.Converter && lesson.myDeviceWh == 120 && lesson.price == 0.1505 && leaPowerMeter.deviceWattHours() == 120,
     "assertion failed")
 control.assert(lesson.currency == leaBase.LeaCurrency.Usd && differs(lesson.currency, leaBase.LeaCurrency.Eur), "assertion failed")
+control.assert(leaPowerMeter.lastShown()[2] == "Price/kWh: $0.1505" && leaPowerMeter.lastShown()[2].length <= 21,
+    "the OLED price line shows 0.1505 in full and fits 21 columns")
 leaPowerMeter.nextSampleDevice()
 control.assert(lesson.sample == 0 && leaPowerMeter.deviceWattHours() == 15, "assertion failed")
 leaPowerMeter.nextSampleDevice()
@@ -213,7 +215,7 @@ control.assert(leaPowerMeter.lastShown()[0] == "Savings" && leaPowerMeter.settin
 leaPowerMeter.showMessage("OK")
 leaPowerMeter.setUpSavings(0.16, leaBase.LeaCurrency.Usd, 500)
 lesson = leaPowerMeter.currentLesson()
-control.assert(leaPowerMeter.lastShown().join("|") == "Savings|Price per kWh: $0.16|Plan costs $500|Over 5 years|Ready" && lesson.price == 0.16 && lesson.planCost == 500 && leaPowerMeter.setting(leaPowerMeter.LessonSetting.PlanCost) == 500,
+control.assert(leaPowerMeter.lastShown().join("|") == "Savings|Price/kWh: $0.16|Plan costs $500|Over 5 years|Ready" && lesson.price == 0.16 && lesson.planCost == 500 && leaPowerMeter.setting(leaPowerMeter.LessonSetting.PlanCost) == 500,
     "assertion failed")
 control.assert(lesson.years == 5 && leaPowerMeter.setting(leaPowerMeter.LessonSetting.Years) == 5, "the payback runs 5 years by default")
 leaPowerMeter.savingsPlan(50, 8, 180, 30)
@@ -286,7 +288,7 @@ control.assert(lesson.kind == leaPowerMeter.LessonKind.Log && lesson.path == lea
     "the log starts the meter")
 control.assert(lesson.hoursOn == 8 && leaPowerMeter.setting(leaPowerMeter.LessonSetting.HoursOn) == 8,
     "the hours a day default to 8, and setting (hours on) reads them")
-control.assert(leaPowerMeter.lastShown().join("|") == "Log|Counter path|USB device (5 V)|8 hours a day|Price per kWh: $0.15|Ready" && lesson.price == 0.15,
+control.assert(leaPowerMeter.lastShown().join("|") == "Log|Counter path|USB device (5 V)|8 hours a day|Price/kWh: $0.15|Ready" && lesson.price == 0.15,
     "the OLED shows the log, its path, device, hours and price, and Ready")
 let live = leaPowerMeter.liveScreen()
 control.assert(live != null && live.view == leaPowerMeter.LiveView.Readings && live.showing && live.energyWh == 0,

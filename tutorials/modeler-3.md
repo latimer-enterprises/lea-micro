@@ -23,7 +23,7 @@ input.onButtonPressed(Button.AB, function () {
     leaPowerMeter.checkMyAnswers()
 })
 let minute = 0
-leaPowerMeter.setUpLog(leaPowerMeter.CodePath.Modeler, leaPowerMeter.Device.Usb5V, 0.15, leaBase.LeaCurrency.Usd, 8)
+leaPowerMeter.setUpLog(leaPowerMeter.CodePath.Modeler, leaPowerMeter.Device.Usb5V, 0.1505, leaBase.LeaCurrency.Usd, 8)
 // @highlight
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.Total, 0)
 ```
@@ -40,7 +40,7 @@ input.onButtonPressed(Button.AB, function () {
     leaPowerMeter.checkMyAnswers()
 })
 let minute = 0
-leaPowerMeter.setUpLog(leaPowerMeter.CodePath.Modeler, leaPowerMeter.Device.Usb5V, 0.15, leaBase.LeaCurrency.Usd, 8)
+leaPowerMeter.setUpLog(leaPowerMeter.CodePath.Modeler, leaPowerMeter.Device.Usb5V, 0.1505, leaBase.LeaCurrency.Usd, 8)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.Total, 0)
 basic.forever(function () {
     // @highlight
@@ -65,7 +65,7 @@ input.onButtonPressed(Button.AB, function () {
     leaPowerMeter.checkMyAnswers()
 })
 let minute = 0
-leaPowerMeter.setUpLog(leaPowerMeter.CodePath.Modeler, leaPowerMeter.Device.Usb5V, 0.15, leaBase.LeaCurrency.Usd, 8)
+leaPowerMeter.setUpLog(leaPowerMeter.CodePath.Modeler, leaPowerMeter.Device.Usb5V, 0.1505, leaBase.LeaCurrency.Usd, 8)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.Total, 0)
 basic.forever(function () {
     leaPowerMeter.waitOneMinute()
@@ -92,7 +92,7 @@ input.onButtonPressed(Button.AB, function () {
     leaPowerMeter.checkMyAnswers()
 })
 let minute = 0
-leaPowerMeter.setUpLog(leaPowerMeter.CodePath.Modeler, leaPowerMeter.Device.Usb5V, 0.15, leaBase.LeaCurrency.Usd, 8)
+leaPowerMeter.setUpLog(leaPowerMeter.CodePath.Modeler, leaPowerMeter.Device.Usb5V, 0.1505, leaBase.LeaCurrency.Usd, 8)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.Total, 0)
 basic.forever(function () {
     leaPowerMeter.waitOneMinute()
@@ -119,7 +119,7 @@ input.onButtonPressed(Button.AB, function () {
     leaPowerMeter.checkMyAnswers()
 })
 let minute = 0
-leaPowerMeter.setUpLog(leaPowerMeter.CodePath.Modeler, leaPowerMeter.Device.Usb5V, 0.15, leaBase.LeaCurrency.Usd, 8)
+leaPowerMeter.setUpLog(leaPowerMeter.CodePath.Modeler, leaPowerMeter.Device.Usb5V, 0.1505, leaBase.LeaCurrency.Usd, 8)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.Total, 0)
 basic.forever(function () {
     leaPowerMeter.waitOneMinute()
@@ -143,7 +143,7 @@ input.onButtonPressed(Button.AB, function () {
     leaPowerMeter.checkMyAnswers()
 })
 let minute = 0
-leaPowerMeter.setUpLog(leaPowerMeter.CodePath.Modeler, leaPowerMeter.Device.Usb5V, 0.15, leaBase.LeaCurrency.Usd, 8)
+leaPowerMeter.setUpLog(leaPowerMeter.CodePath.Modeler, leaPowerMeter.Device.Usb5V, 0.1505, leaBase.LeaCurrency.Usd, 8)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.Total, 0)
 basic.forever(function () {
     leaPowerMeter.waitOneMinute()
@@ -182,7 +182,7 @@ input.onButtonPressed(Button.AB, function () {
     leaPowerMeter.checkMyAnswers()
 })
 let minute = 0
-leaPowerMeter.setUpLog(leaPowerMeter.CodePath.Modeler, leaPowerMeter.Device.Usb5V, 0.15, leaBase.LeaCurrency.Usd, 8)
+leaPowerMeter.setUpLog(leaPowerMeter.CodePath.Modeler, leaPowerMeter.Device.Usb5V, 0.1505, leaBase.LeaCurrency.Usd, 8)
 leaPowerMeter.setResult(leaPowerMeter.LessonResult.Total, 0)
 basic.forever(function () {
     leaPowerMeter.waitOneMinute()
@@ -212,15 +212,8 @@ Download your code to the micro:bit and press **A+B**.
 - A **Right** screen means your predictions are correct.
 - A **Clue** screen shows what to fix. Change your blocks, download your code again, and check again.
 
-## Your partner's logger
-
-Your partner's micro:bit runs the **partner logger** program, which your teacher gives you as a `.hex` file. Set your partner's micro:bit about 30 cm (1 foot) in front of the device you're measuring. The partner logger records one reading a minute for ten minutes, while your meter logs its rows.
-
-- Press **A** on your partner's micro:bit to log the temperature.
-- Press **B** on your partner's micro:bit to log the light level.
-
 ```package
-lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.4.0
+lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.4.1
 ```
 
 ```template
@@ -230,5 +223,5 @@ input.onButtonPressed(Button.A, function () {
 input.onButtonPressed(Button.AB, function () {
     leaPowerMeter.checkMyAnswers()
 })
-leaPowerMeter.setUpLog(leaPowerMeter.CodePath.Modeler, leaPowerMeter.Device.Usb5V, 0.15, leaBase.LeaCurrency.Usd, 8)
+leaPowerMeter.setUpLog(leaPowerMeter.CodePath.Modeler, leaPowerMeter.Device.Usb5V, 0.1505, leaBase.LeaCurrency.Usd, 8)
 ```

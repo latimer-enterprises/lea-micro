@@ -1,6 +1,6 @@
 {
   "name": "lea-base",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "license": "MIT",
   "description": "Latimer Energy Academy MakeCode extension lea-base",
   "dependencies": {

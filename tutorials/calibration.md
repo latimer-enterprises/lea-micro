@@ -140,7 +140,7 @@ Download the program to the micro:bit. Press **A+B** to check the sensors, then 
 - Modeler
 
 ```package
-lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.4.0
+lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.4.1
 ```
 
 ```template
