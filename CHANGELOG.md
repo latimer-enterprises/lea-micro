@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.5.0
+
+This release adds a tutorial for the light blocks in **LEA Smart Meter**. The blocks and saved projects keep working.
+
+### Tutorials
+
+- The new tutorial, "Compare two bulbs with a light meter," shows students how to estimate a bulb's energy and cost from light.
+- Students run an incandescent bulb and an LED bulb for ten minutes each, then compare the energy, cost and temperature readings.
+- The `lea-micro` package now includes nine tutorials.
+- The v0.4.1 install links still work, and the v0.5.0 links are in the READMEs.
+
 ## v0.4.1
 
 This release updates the Lesson 3 setup price and setup screen wording in **LEA Smart Meter** and its three Lesson 3 tutorials. The blocks and saved projects keep working.
