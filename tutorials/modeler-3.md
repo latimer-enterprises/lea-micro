@@ -213,7 +213,7 @@ Download your code to the micro:bit and press **A+B**.
 - A **Clue** screen shows what to fix. Change your blocks, download your code again, and check again.
 
 ```package
-lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.4.1
+lea-smart-meter=github:latimer-enterprises/lea-micro/lea-smart-meter#v0.5.0
 ```
 
 ```template

@@ -1,6 +1,6 @@
 # Latimer Energy Academy micro:bit extensions
 
-This repository has three MakeCode extensions and eight tutorials for Latimer Energy Academy projects. With the extensions, students can do four things:
+This repository has three MakeCode extensions and nine tutorials for Latimer Energy Academy projects. With the extensions, students can do four things:
 
 - Time events with a stopwatch and a timer.
 - Show readings on a screen.
@@ -13,7 +13,7 @@ The [changelog](CHANGELOG.md) lists what each release includes.
 
 ## The packages
 
-- `lea-micro` installs the three extensions and the eight tutorials in one step.
+- `lea-micro` installs the three extensions and the nine tutorials in one step.
 - `lea-base` adds a stopwatch, a timer, units for readings and a log.
 - `lea-display` shows text, readings and graphs on an OLED or LCD screen.
 - `lea-smart-meter` gives students two ways to work with power, energy and cost:
@@ -27,15 +27,15 @@ The [changelog](CHANGELOG.md) lists what each release includes.
 3. Select the card that appears.
 
 ```
-github:latimer-enterprises/lea-micro#v0.4.1
-github:latimer-enterprises/lea-micro/lea-base#v0.4.1
-github:latimer-enterprises/lea-micro/lea-display#v0.4.1
-github:latimer-enterprises/lea-micro/lea-smart-meter#v0.4.1
+github:latimer-enterprises/lea-micro#v0.5.0
+github:latimer-enterprises/lea-micro/lea-base#v0.5.0
+github:latimer-enterprises/lea-micro/lea-display#v0.5.0
+github:latimer-enterprises/lea-micro/lea-smart-meter#v0.5.0
 ```
 
 Each reference installs these packages:
 
-- The `lea-micro` reference installs every extension and all eight tutorials.
+- The `lea-micro` reference installs every extension and all nine tutorials.
 - The `lea-base` reference installs only LEA Base.
 - The `lea-display` reference installs LEA Display and LEA Base.
 - The `lea-smart-meter` reference installs all three extensions.
@@ -97,9 +97,9 @@ basic.forever(function () {
 ## Test
 
 1. Open [MakeCode for micro:bit](https://makecode.microbit.org), choose **New Project**, then choose **Create**.
-2. Choose **Extensions**, paste `github:latimer-enterprises/lea-micro#v0.4.1` into the search box, and select the `lea-micro` card.
+2. Choose **Extensions**, paste `github:latimer-enterprises/lea-micro#v0.5.0` into the search box, and select the `lea-micro` card.
 3. Switch from **Blocks** to **JavaScript**.
-4. Select all the code in the editor and replace it with the contents of [test.ts](https://github.com/latimer-enterprises/lea-micro/blob/v0.4.1/test.ts).
+4. Select all the code in the editor and replace it with the contents of [test.ts](https://github.com/latimer-enterprises/lea-micro/blob/v0.5.0/test.ts).
 5. Wait for the simulator to start. If it doesn't start, press the **Start simulator** button (the play triangle).
 6. Choose **Show data** below the simulator. The data pane opens with the serial console, which shows the text that the program prints.
 7. Look for `lea-micro test passed` in the console. The test passes when this line appears and no red error card shows.
@@ -112,7 +112,7 @@ basic.forever(function () {
 
 ## Tutorials
 
-Each tutorial guides a student through one program, step by step. In the calibration tutorial, students explore a finished program. In the other seven, students add blocks to a starter program.
+Each tutorial guides a student through one program, step by step. In the calibration tutorial, students explore a finished program. In the other eight, students add blocks to a starter program.
 
 | Lesson | Tutorial | Link |
 | --- | --- | --- |
@@ -124,6 +124,7 @@ Each tutorial guides a student through one program, step by step. In the calibra
 | 3 | Log your device on the Converter path | [Open](https://makecode.microbit.org/#tutorial:https://github.com/latimer-enterprises/lea-micro/tutorials/converter-3) |
 | 3 | Log your device on the Modeler path | [Open](https://makecode.microbit.org/#tutorial:https://github.com/latimer-enterprises/lea-micro/tutorials/modeler-3) |
 | 5 | Pay back the savings plan | [Open](https://makecode.microbit.org/#tutorial:https://github.com/latimer-enterprises/lea-micro/tutorials/savings) |
+| — | Compare two bulbs with a light meter | [Open](https://makecode.microbit.org/#tutorial:https://github.com/latimer-enterprises/lea-micro/tutorials/light-to-energy) |
 
 ## License
 
